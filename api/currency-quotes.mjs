@@ -11,9 +11,10 @@ export async function quotes(receive,amount,{chain=rpc,json=getJSON,clock=Date.n
  const params=new URLSearchParams({network:'8453',version:'6.2',side:'BUY',srcToken:src,destToken:dst,srcDecimals:'6',destDecimals:'6',amount:String(raw)});
  const [net,head,v]=await Promise.all([chain('eth_chainId',[]),chain('eth_blockNumber',[]),json('https://api.paraswap.io/prices?'+params).then(x=>x.priceRoute).catch(()=>null)]);
  if(Number(net)!==8453)throw Error('Unexpected network');
- let valid=v&&v.network===8453&&v.side==='BUY'&&v.srcToken?.toLowerCase()===src.toLowerCase()&&v.destToken?.toLowerCase()===dst.toLowerCase()&&v.destAmount===String(raw)&&positive(v.srcAmount)&&Number.isSafeInteger(v.blockNumber)&&v.blockNumber>0&&v.blockNumber<=Number(head)&&Number(head)-v.blockNumber<=15;
+ let valid=v&&v.network===8453&&v.side==='BUY'&&v.srcToken?.toLowerCase()===src.toLowerCase()&&v.destToken?.toLowerCase()===dst.toLowerCase()&&v.destAmount===String(raw)&&positive(v.srcAmount)&&Number.isSafeInteger(v.blockNumber)&&v.blockNumber>0&&Math.abs(Number(head)-v.blockNumber)<=15;
  let block=valid?'0x'+v.blockNumber.toString(16):head;
- let header=await chain('eth_getBlockByNumber',[block,false]);
+ let header=await chain('eth_getBlockByNumber',[block,false]).catch(()=>null);
+ if(valid&&(!header||Number(header.number)!==Number(block))){valid=false;block=head;header=await chain('eth_getBlockByNumber',[head,false]);}
  if(!header||Number(header.number)!==Number(block)||!Number.isFinite(Number(header.timestamp))||Math.abs(clock()-Number(header.timestamp)*1000)>45000)throw Error('Stale market snapshot');
  const rows=await Promise.all(fees.map(async fee=>{try{const data='0xbd21704a'+[src,dst,raw,fee,0].map(word).join('');const hex=await chain('eth_call',[{to:quoter,data},block]);if(!/^0x[0-9a-f]{256}$/i.test(hex))return null;const cost=BigInt('0x'+hex.slice(2,66));if(cost<=0n)return null;return {source:'Uniswap v3',route:fee/10000+'% pool',raw:String(cost),gasUnits:String(BigInt('0x'+hex.slice(-64)))};}catch{return null}}));
  const routes=rows.filter(Boolean);if(valid)routes.push({source:'Velora',route:[...new Set((v.bestRoute||[]).flatMap(x=>(x.swaps||[]).flatMap(y=>(y.swapExchanges||[]).map(z=>String(z.exchange).slice(0,35)))))].slice(0,8).join(' + ')||'Routed quote',raw:v.srcAmount,gasUnits:positive(v.gasCost)?String(v.gasCost):null});
