@@ -90,3 +90,19 @@ The [read-only preview](evidence/planner-preview.json) shows the planner's decis
 ### Settled owner-authorized planner run
 
 The [reconciled receipt](evidence/planner-settlement.json) records the separate deterministic planner run. It spent 0.01 test HBAR, received 0.023821 test USDC, and paid 0.25184775 test HBAR in network fees. The treasury's target was 0.015 test USDC. HashScan and mirror-node URLs are included in the record. The earlier model decision remains a hold with no model-selected transaction.
+
+### Bounded model-led reserve run
+
+The operator reads the reserve of the SaucerSwap test pool token (0.0.5449) in account 0.0.11759455. The authorized target for this run is 0.035 token units, with a maximum input of 0.01 test HBAR, quoted impact of 50 bps and a maximum network fee of 4 test HBAR. The Circle-listed test USDC adapter uses a different token. These balances are separate.
+
+Use the official Qwen3-8B-Q4_K_M GGUF from Qwen/Qwen3-8B-GGUF with local llama.cpp on loopback port 18994, the model alias Qwen3-8B-Q4_K_M and a context window of at least 4096. Model weights SHA-256 is d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785. Run the offline quality check from the repository root with `node integrations/hedera/evaluate-reserve-agent.mjs`. It exercises hold, half and full decisions, including targets that cannot be met and fees beyond the cap. Passing those fixtures would establish behavior on those cases only.
+
+In the live path the risk layer reads both quotes, protected reserves, remaining shortfalls, price impact and fee estimates. An offered purchase must reach the target at its protected minimum and stay below both cost ceilings. The model sees current inventory, target, hold and all permitted purchases with their sizes, proceeds, fees and impact. The evidence preserves all evaluated alternatives separately from the exact messages supplied to the model. Its raw response selects the action. The independent policy can veto a bad recommendation but cannot replace it. The local signer checks the account, outstanding need, protected output, parameter limits, available balance and maximum fee. The one-use attempt marker is created before inference. A hold or veto sends nothing. Reconcile any uncertain broadcast by hash, never by sending it again. Private keys stay out of the browser, hosted functions and model prompt.
+
+The bounded run completed once. The model chose half from hold, half and full. The [raw decision](evidence/ai-reserve-decision.json) preserves the exact messages and output. The [evaluation](evidence/reserve-model-evaluation.json) records all 12 development cases and earlier failures. To independently check the action against public ledger data without a key or a new transaction, run the following from the repository root.
+
+```sh
+node integrations/hedera/verify-reserve.mjs integrations/hedera/evidence/ai-reserve-decision.json
+```
+
+The separate historical planner swap remains a deterministic action. Neither testnet event proves positive financial returns. The new run's network fee exceeded its input.

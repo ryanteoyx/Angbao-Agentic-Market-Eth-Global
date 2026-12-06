@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "network": "Hedera testnet",
+  "createdAt": "2026-12-06T10:06:37.575Z",
+  "objective": "Reach the specified test USDC reserve with the smallest permitted HBAR order. Hold when the target is met or no eligible order can meet it.",
+  "inventory": {
+    "account": "0.0.11759455",
+    "token": "0.0.5449",
+    "targetRaw": "35000",
+    "balanceRaw": "23821",
+    "observedAt": "2026-12-06T10:06:20.763Z",
+    "targetTestUsdc": "0.035000",
+    "currentTestUsdc": "0.023821",
+    "choices": [
+      {
+        "action": "hold",
+        "amountHbar": "0",
+        "minimumResultingReserve": "0.023821",
+        "remainingShortfall": "0.011179",
+        "projectedSurplus": "0.000000",
+        "costBps": 0,
+        "estimatedFeeHbar": "0"
+      },
+      {
+        "action": "half",
+        "amountHbar": "0.00500000",
+        "minimumResultingReserve": "0.035681",
+        "remainingShortfall": "0.000000",
+        "projectedSurplus": "0.000681",
+        "costBps": 30,
+        "estimatedFeeHbar": "0.283187010000000000"
+      },
+      {
+        "action": "full",
+        "amountHbar": "0.01",
+        "minimumResultingReserve": "0.047542",
+        "remainingShortfall": "0.000000",
+        "projectedSurplus": "0.012542",
+        "costBps": 30,
+        "estimatedFeeHbar": "0.283187010000000000"
+      }
+    ]
+  },
+  "authorizedHbar": "0.01",
+  "impactLimitBps": 50,
+  "ai": {
+    "action": "half",
+    "reason": "The 'half' option provides sufficient reserve with the least cost, paying 0.00500000 test HBAR and resulting in a token reserve of 0.035681, which meets the required reserve of 0.035000.",
+    "model": "Qwen3-8B-Q4_K_M",
+    "provider": "local llama.cpp",
+    "inputs": {
+      "targetTestUSDC": "0.035000",
+      "currentTestUSDC": "0.023821",
+      "impactCeilingBps": 50,
+      "feeCeilingHBAR": 4,
+      "alternatives": [
+        {
+          "action": "hold",
+          "inputHBAR": "0",
+          "protectedReserve": "0.023821",
+          "shortfall": "0.011179",
+          "impactBps": 0,
+          "feeHBAR": "0"
+        },
+        {
+          "action": "half",
+          "inputHBAR": "0.00500000",
+          "protectedReserve": "0.035681",
+          "shortfall": "0.000000",
+          "impactBps": 30,
+          "feeHBAR": "0.283187010000000000"
+        },
+        {
+          "action": "full",
+          "inputHBAR": "0.01",
+          "protectedReserve": "0.047542",
+          "shortfall": "0.000000",
+          "impactBps": 30,
+          "feeHBAR": "0.283187010000000000"
+        }
+      ]
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the reserve allocator. Choose a single action from the permitted alternatives. Always preserve the reserve when it already meets the target. When more is needed, choose the least expensive permitted HBAR purchase. If no purchase is permitted, hold. All buys offered have passed the treasury floor, fee and impact checks. You may always hold. Return the action and a short factual reason."
+      },
+      {
+        "role": "user",
+        "content": "Current reserve: 0.023821; required reserve: 0.035000 test tokens. Current reserve is INSUFFICIENT.\nPermitted alternatives:\nhold — pay 0 test HBAR; resulting token reserve 0.023821; estimated network fee 0 HBAR; impact 0 bps.\nhalf — pay 0.00500000 test HBAR; resulting token reserve 0.035681; estimated network fee 0.283187010000000000 HBAR; impact 30 bps.\nfull — pay 0.01 test HBAR; resulting token reserve 0.047542; estimated network fee 0.283187010000000000 HBAR; impact 30 bps."
+      }
+    ],
+    "rawModelResponse": "{\n  \"action\": \"half\",\n  \"reason\": \"The 'half' option provides sufficient reserve with the least cost, paying 0.00500000 test HBAR and resulting in a token reserve of 0.035681, which meets the required reserve of 0.035000.\"\n}"
+  },
+  "quotes": {
+    "full": {
+      "venue": "SaucerSwap V1",
+      "network": "Hedera testnet",
+      "chainId": 296,
+      "block": 44000201,
+      "observedAt": "2026-12-06T10:06:14.000Z",
+      "expiresAt": "2026-12-06T10:07:14.000Z",
+      "amountHbar": "0.01",
+      "amountTinybar": "1000000",
+      "expectedUsdc": "0.023841",
+      "minUsdc": "0.023721",
+      "minUsdcRaw": "23721",
+      "slippageLimitBps": 50,
+      "priceImpactBps": 30,
+      "priceImpactDefinition": "Quoted loss relative to reserve mid-price, including AMM fees; rounded toward zero",
+      "availableHbar": "131853.50015972",
+      "availableUsdc": "315298.085989",
+      "inputId": "0.0.15058",
+      "outputId": "0.0.5449",
+      "routerId": "0.0.19264",
+      "poolId": "0.0.2661044",
+      "routerUrl": "https://hashscan.io/testnet/contract/0.0.19264",
+      "poolUrl": "https://hashscan.io/testnet/contract/0.0.2661044"
+    },
+    "half": {
+      "venue": "SaucerSwap V1",
+      "network": "Hedera testnet",
+      "chainId": 296,
+      "block": 44000201,
+      "observedAt": "2026-12-06T10:06:14.000Z",
+      "expiresAt": "2026-12-06T10:07:14.000Z",
+      "amountHbar": "0.00500000",
+      "amountTinybar": "500000",
+      "expectedUsdc": "0.011920",
+      "minUsdc": "0.011860",
+      "minUsdcRaw": "11860",
+      "slippageLimitBps": 50,
+      "priceImpactBps": 30,
+      "priceImpactDefinition": "Quoted loss relative to reserve mid-price, including AMM fees; rounded toward zero",
+      "availableHbar": "131853.50015972",
+      "availableUsdc": "315298.085989",
+      "inputId": "0.0.15058",
+      "outputId": "0.0.5449",
+      "routerId": "0.0.19264",
+      "poolId": "0.0.2661044",
+      "routerUrl": "https://hashscan.io/testnet/contract/0.0.19264",
+      "poolUrl": "https://hashscan.io/testnet/contract/0.0.2661044"
+    }
+  },
+  "decisionId": "ai-reserve-035-001",
+  "selectedQuote": {
+    "venue": "SaucerSwap V1",
+    "network": "Hedera testnet",
+    "chainId": 296,
+    "block": 44000211,
+    "observedAt": "2026-12-06T10:06:35.000Z",
+    "expiresAt": "2026-12-06T10:07:35.000Z",
+    "amountHbar": "0.00500000",
+    "amountTinybar": "500000",
+    "expectedUsdc": "0.011920",
+    "minUsdc": "0.011860",
+    "minUsdcRaw": "11860",
+    "slippageLimitBps": 50,
+    "priceImpactBps": 30,
+    "priceImpactDefinition": "Quoted loss relative to reserve mid-price, including AMM fees; rounded toward zero",
+    "availableHbar": "131853.50015972",
+    "availableUsdc": "315298.085989",
+    "inputId": "0.0.15058",
+    "outputId": "0.0.5449",
+    "routerId": "0.0.19264",
+    "poolId": "0.0.2661044",
+    "routerUrl": "https://hashscan.io/testnet/contract/0.0.19264",
+    "poolUrl": "https://hashscan.io/testnet/contract/0.0.2661044"
+  },
+  "account": "0.0.11759455",
+  "recipient": "0x744773c1892D18944394515bf696f3eF60E8F79A",
+  "status": "confirmed",
+  "hash": "0xc8daded12408c28b71f9a234af380f539728d565b7428c996fbe958d9a6c211a",
+  "explorer": "https://hashscan.io/testnet/transaction/0xc8daded12408c28b71f9a234af380f539728d565b7428c996fbe958d9a6c211a",
+  "block": 44000215,
+  "gasUsed": "143913",
+  "feeWei": "250408620000000000",
+  "receiptObservedAt": "2026-12-06T10:06:54.843Z",
+  "settlement": {
+    "inputHbar": "0.00500000",
+    "outputTestUsdc": "0.011920",
+    "networkFeeHbar": "0.25040862",
+    "totalDebitHbar": "0.25540862",
+    "reserveAfterCredit": "0.035741",
+    "transactionId": "0.0.7314364-1796551599-157551646",
+    "consensusTimestamp": "1796551604.019934104",
+    "result": "SUCCESS",
+    "mirror": "https://testnet.mirrornode.hedera.com/api/v1/contracts/results/0xc8daded12408c28b71f9a234af380f539728d565b7428c996fbe958d9a6c211a"
+  }
+}

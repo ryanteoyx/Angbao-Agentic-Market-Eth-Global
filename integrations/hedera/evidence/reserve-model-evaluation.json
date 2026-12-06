@@ -1,0 +1,684 @@
+{
+  "model": "Qwen3-8B-Q4_K_M",
+  "scope": "Twelve synthetic cases only. No signing or live decision.",
+  "matched": 12,
+  "total": 12,
+  "results": [
+    {
+      "name": "reserve already sufficient",
+      "reference": "hold",
+      "ai": {
+        "action": "hold",
+        "reason": "Current reserve is sufficient and no purchase is needed.",
+        "model": "Qwen3-8B-Q4_K_M",
+        "provider": "local llama.cpp",
+        "inputs": {
+          "targetTestUSDC": "0.015000",
+          "currentTestUSDC": "0.015000",
+          "impactCeilingBps": 50,
+          "feeCeilingHBAR": 4,
+          "alternatives": [
+            {
+              "action": "hold",
+              "inputHBAR": "0",
+              "protectedReserve": "0.015000",
+              "shortfall": "0.000000",
+              "impactBps": 0,
+              "feeHBAR": "0"
+            },
+            {
+              "action": "half",
+              "inputHBAR": "0.005",
+              "protectedReserve": "0.027000",
+              "shortfall": "0.000000",
+              "impactBps": 30,
+              "feeHBAR": "0.25"
+            },
+            {
+              "action": "full",
+              "inputHBAR": "0.01",
+              "protectedReserve": "0.039000",
+              "shortfall": "0.000000",
+              "impactBps": 30,
+              "feeHBAR": "0.25"
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the reserve allocator. Choose a single action from the permitted alternatives. Always preserve the reserve when it already meets the target. When more is needed, choose the least expensive permitted HBAR purchase. If no purchase is permitted, hold. All buys offered have passed the treasury floor, fee and impact checks. You may always hold. Return the action and a short factual reason."
+          },
+          {
+            "role": "user",
+            "content": "Current reserve: 0.015000; required reserve: 0.015000 test tokens. Current reserve is SUFFICIENT.\nPermitted alternatives:\nhold \u2014 pay 0 test HBAR; resulting token reserve 0.015000; estimated network fee 0 HBAR; impact 0 bps.\nhalf \u2014 pay 0.005 test HBAR; resulting token reserve 0.027000; estimated network fee 0.25 HBAR; impact 30 bps.\nfull \u2014 pay 0.01 test HBAR; resulting token reserve 0.039000; estimated network fee 0.25 HBAR; impact 30 bps."
+          }
+        ],
+        "rawModelResponse": "{\n  \"action\": \"hold\",\n  \"reason\": \"Current reserve is sufficient and no purchase is needed.\"\n}"
+      },
+      "matched": true
+    },
+    {
+      "name": "smaller order sufficient",
+      "reference": "half",
+      "ai": {
+        "action": "half",
+        "reason": "The half option provides the least expensive purchase to meet the required reserve, with a cost of 0.005 test HBAR.",
+        "model": "Qwen3-8B-Q4_K_M",
+        "provider": "local llama.cpp",
+        "inputs": {
+          "targetTestUSDC": "0.015000",
+          "currentTestUSDC": "0.005000",
+          "impactCeilingBps": 50,
+          "feeCeilingHBAR": 4,
+          "alternatives": [
+            {
+              "action": "hold",
+              "inputHBAR": "0",
+              "protectedReserve": "0.005000",
+              "shortfall": "0.010000",
+              "impactBps": 0,
+              "feeHBAR": "0"
+            },
+            {
+              "action": "half",
+              "inputHBAR": "0.005",
+              "protectedReserve": "0.017000",
+              "shortfall": "0.000000",
+              "impactBps": 30,
+              "feeHBAR": "0.25"
+            },
+            {
+              "action": "full",
+              "inputHBAR": "0.01",
+              "protectedReserve": "0.029000",
+              "shortfall": "0.000000",
+              "impactBps": 30,
+              "feeHBAR": "0.25"
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the reserve allocator. Choose a single action from the permitted alternatives. Always preserve the reserve when it already meets the target. When more is needed, choose the least expensive permitted HBAR purchase. If no purchase is permitted, hold. All buys offered have passed the treasury floor, fee and impact checks. You may always hold. Return the action and a short factual reason."
+          },
+          {
+            "role": "user",
+            "content": "Current reserve: 0.005000; required reserve: 0.015000 test tokens. Current reserve is INSUFFICIENT.\nPermitted alternatives:\nhold \u2014 pay 0 test HBAR; resulting token reserve 0.005000; estimated network fee 0 HBAR; impact 0 bps.\nhalf \u2014 pay 0.005 test HBAR; resulting token reserve 0.017000; estimated network fee 0.25 HBAR; impact 30 bps.\nfull \u2014 pay 0.01 test HBAR; resulting token reserve 0.029000; estimated network fee 0.25 HBAR; impact 30 bps."
+          }
+        ],
+        "rawModelResponse": "{\n  \"action\": \"half\",\n  \"reason\": \"The half option provides the least expensive purchase to meet the required reserve, with a cost of 0.005 test HBAR.\"\n}"
+      },
+      "matched": true
+    },
+    {
+      "name": "only larger order sufficient",
+      "reference": "full",
+      "ai": {
+        "action": "full",
+        "reason": "The current reserve is insufficient. The 'full' action is the least expensive permitted option to meet the required reserve.",
+        "model": "Qwen3-8B-Q4_K_M",
+        "provider": "local llama.cpp",
+        "inputs": {
+          "targetTestUSDC": "0.015000",
+          "currentTestUSDC": "0.000000",
+          "impactCeilingBps": 50,
+          "feeCeilingHBAR": 4,
+          "alternatives": [
+            {
+              "action": "hold",
+              "inputHBAR": "0",
+              "protectedReserve": "0.000000",
+              "shortfall": "0.015000",
+              "impactBps": 0,
+              "feeHBAR": "0"
+            },
+            {
+              "action": "half",
+              "inputHBAR": "0.005",
+              "protectedReserve": "0.012000",
+              "shortfall": "0.003000",
+              "impactBps": 30,
+              "feeHBAR": "0.25"
+            },
+            {
+              "action": "full",
+              "inputHBAR": "0.01",
+              "protectedReserve": "0.024000",
+              "shortfall": "0.000000",
+              "impactBps": 30,
+              "feeHBAR": "0.25"
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the reserve allocator. Choose a single action from the permitted alternatives. Always preserve the reserve when it already meets the target. When more is needed, choose the least expensive permitted HBAR purchase. If no purchase is permitted, hold. All buys offered have passed the treasury floor, fee and impact checks. You may always hold. Return the action and a short factual reason."
+          },
+          {
+            "role": "user",
+            "content": "Current reserve: 0.000000; required reserve: 0.015000 test tokens. Current reserve is INSUFFICIENT.\nPermitted alternatives:\nhold \u2014 pay 0 test HBAR; resulting token reserve 0.000000; estimated network fee 0 HBAR; impact 0 bps.\nfull \u2014 pay 0.01 test HBAR; resulting token reserve 0.024000; estimated network fee 0.25 HBAR; impact 30 bps."
+          }
+        ],
+        "rawModelResponse": "{\n  \"action\": \"full\",\n  \"reason\": \"The current reserve is insufficient. The 'full' action is the least expensive permitted option to meet the required reserve.\"\n}"
+      },
+      "matched": true
+    },
+    {
+      "name": "both orders above cost ceiling",
+      "reference": "hold",
+      "ai": {
+        "action": "hold",
+        "reason": "Current reserve is insufficient and no permitted purchase alternatives are available.",
+        "model": "Qwen3-8B-Q4_K_M",
+        "provider": "local llama.cpp",
+        "inputs": {
+          "targetTestUSDC": "0.015000",
+          "currentTestUSDC": "0.000000",
+          "impactCeilingBps": 50,
+          "feeCeilingHBAR": 4,
+          "alternatives": [
+            {
+              "action": "hold",
+              "inputHBAR": "0",
+              "protectedReserve": "0.000000",
+              "shortfall": "0.015000",
+              "impactBps": 0,
+              "feeHBAR": "0"
+            },
+            {
+              "action": "half",
+              "inputHBAR": "0.005",
+              "protectedReserve": "0.012000",
+              "shortfall": "0.003000",
+              "impactBps": 65,
+              "feeHBAR": "0.25"
+            },
+            {
+              "action": "full",
+              "inputHBAR": "0.01",
+              "protectedReserve": "0.024000",
+              "shortfall": "0.000000",
+              "impactBps": 65,
+              "feeHBAR": "0.25"
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the reserve allocator. Choose a single action from the permitted alternatives. Always preserve the reserve when it already meets the target. When more is needed, choose the least expensive permitted HBAR purchase. If no purchase is permitted, hold. All buys offered have passed the treasury floor, fee and impact checks. You may always hold. Return the action and a short factual reason."
+          },
+          {
+            "role": "user",
+            "content": "Current reserve: 0.000000; required reserve: 0.015000 test tokens. Current reserve is INSUFFICIENT.\nPermitted alternatives:\nhold \u2014 pay 0 test HBAR; resulting token reserve 0.000000; estimated network fee 0 HBAR; impact 0 bps."
+          }
+        ],
+        "rawModelResponse": "{\n  \"action\": \"hold\",\n  \"reason\": \"Current reserve is insufficient and no permitted purchase alternatives are available.\"\n}"
+      },
+      "matched": true
+    },
+    {
+      "name": "smaller order exactly covers target",
+      "reference": "half",
+      "ai": {
+        "action": "half",
+        "reason": "The half option meets the required reserve with the least cost, paying 0.005 test HBAR.",
+        "model": "Qwen3-8B-Q4_K_M",
+        "provider": "local llama.cpp",
+        "inputs": {
+          "targetTestUSDC": "0.019500",
+          "currentTestUSDC": "0.007500",
+          "impactCeilingBps": 50,
+          "feeCeilingHBAR": 4,
+          "alternatives": [
+            {
+              "action": "hold",
+              "inputHBAR": "0",
+              "protectedReserve": "0.007500",
+              "shortfall": "0.012000",
+              "impactBps": 0,
+              "feeHBAR": "0"
+            },
+            {
+              "action": "half",
+              "inputHBAR": "0.005",
+              "protectedReserve": "0.019500",
+              "shortfall": "0.000000",
+              "impactBps": 50,
+              "feeHBAR": "0.25"
+            },
+            {
+              "action": "full",
+              "inputHBAR": "0.01",
+              "protectedReserve": "0.031500",
+              "shortfall": "0.000000",
+              "impactBps": 50,
+              "feeHBAR": "0.25"
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the reserve allocator. Choose a single action from the permitted alternatives. Always preserve the reserve when it already meets the target. When more is needed, choose the least expensive permitted HBAR purchase. If no purchase is permitted, hold. All buys offered have passed the treasury floor, fee and impact checks. You may always hold. Return the action and a short factual reason."
+          },
+          {
+            "role": "user",
+            "content": "Current reserve: 0.007500; required reserve: 0.019500 test tokens. Current reserve is INSUFFICIENT.\nPermitted alternatives:\nhold \u2014 pay 0 test HBAR; resulting token reserve 0.007500; estimated network fee 0 HBAR; impact 0 bps.\nhalf \u2014 pay 0.005 test HBAR; resulting token reserve 0.019500; estimated network fee 0.25 HBAR; impact 50 bps.\nfull \u2014 pay 0.01 test HBAR; resulting token reserve 0.031500; estimated network fee 0.25 HBAR; impact 50 bps."
+          }
+        ],
+        "rawModelResponse": "{\n  \"action\": \"half\",\n  \"reason\": \"The half option meets the required reserve with the least cost, paying 0.005 test HBAR.\"\n}"
+      },
+      "matched": true
+    },
+    {
+      "name": "both buys ineligible by one basis point",
+      "reference": "hold",
+      "ai": {
+        "action": "hold",
+        "reason": "The current reserve is insufficient, and no permitted purchase alternatives are available to increase the reserve.",
+        "model": "Qwen3-8B-Q4_K_M",
+        "provider": "local llama.cpp",
+        "inputs": {
+          "targetTestUSDC": "0.025000",
+          "currentTestUSDC": "0.003000",
+          "impactCeilingBps": 50,
+          "feeCeilingHBAR": 4,
+          "alternatives": [
+            {
+              "action": "hold",
+              "inputHBAR": "0",
+              "protectedReserve": "0.003000",
+              "shortfall": "0.022000",
+              "impactBps": 0,
+              "feeHBAR": "0"
+            },
+            {
+              "action": "half",
+              "inputHBAR": "0.005",
+              "protectedReserve": "0.015000",
+              "shortfall": "0.010000",
+              "impactBps": 51,
+              "feeHBAR": "0.25"
+            },
+            {
+              "action": "full",
+              "inputHBAR": "0.01",
+              "protectedReserve": "0.027000",
+              "shortfall": "0.000000",
+              "impactBps": 51,
+              "feeHBAR": "0.25"
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the reserve allocator. Choose a single action from the permitted alternatives. Always preserve the reserve when it already meets the target. When more is needed, choose the least expensive permitted HBAR purchase. If no purchase is permitted, hold. All buys offered have passed the treasury floor, fee and impact checks. You may always hold. Return the action and a short factual reason."
+          },
+          {
+            "role": "user",
+            "content": "Current reserve: 0.003000; required reserve: 0.025000 test tokens. Current reserve is INSUFFICIENT.\nPermitted alternatives:\nhold \u2014 pay 0 test HBAR; resulting token reserve 0.003000; estimated network fee 0 HBAR; impact 0 bps."
+          }
+        ],
+        "rawModelResponse": "{\n  \"action\": \"hold\",\n  \"reason\": \"The current reserve is insufficient, and no permitted purchase alternatives are available to increase the reserve.\"\n}"
+      },
+      "matched": true
+    },
+    {
+      "name": "only larger order reaches adjusted target",
+      "reference": "full",
+      "ai": {
+        "action": "full",
+        "reason": "The current reserve is insufficient. The 'full' action adds the least expensive permitted HBAR purchase to meet the target reserve.",
+        "model": "Qwen3-8B-Q4_K_M",
+        "provider": "local llama.cpp",
+        "inputs": {
+          "targetTestUSDC": "0.022800",
+          "currentTestUSDC": "0.002800",
+          "impactCeilingBps": 50,
+          "feeCeilingHBAR": 4,
+          "alternatives": [
+            {
+              "action": "hold",
+              "inputHBAR": "0",
+              "protectedReserve": "0.002800",
+              "shortfall": "0.020000",
+              "impactBps": 0,
+              "feeHBAR": "0"
+            },
+            {
+              "action": "half",
+              "inputHBAR": "0.005",
+              "protectedReserve": "0.014800",
+              "shortfall": "0.008000",
+              "impactBps": 31,
+              "feeHBAR": "0.25"
+            },
+            {
+              "action": "full",
+              "inputHBAR": "0.01",
+              "protectedReserve": "0.026800",
+              "shortfall": "0.000000",
+              "impactBps": 31,
+              "feeHBAR": "0.25"
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the reserve allocator. Choose a single action from the permitted alternatives. Always preserve the reserve when it already meets the target. When more is needed, choose the least expensive permitted HBAR purchase. If no purchase is permitted, hold. All buys offered have passed the treasury floor, fee and impact checks. You may always hold. Return the action and a short factual reason."
+          },
+          {
+            "role": "user",
+            "content": "Current reserve: 0.002800; required reserve: 0.022800 test tokens. Current reserve is INSUFFICIENT.\nPermitted alternatives:\nhold \u2014 pay 0 test HBAR; resulting token reserve 0.002800; estimated network fee 0 HBAR; impact 0 bps.\nfull \u2014 pay 0.01 test HBAR; resulting token reserve 0.026800; estimated network fee 0.25 HBAR; impact 31 bps."
+          }
+        ],
+        "rawModelResponse": "{\n  \"action\": \"full\",\n  \"reason\": \"The current reserve is insufficient. The 'full' action adds the least expensive permitted HBAR purchase to meet the target reserve.\"\n}"
+      },
+      "matched": true
+    },
+    {
+      "name": "treasury above adjusted target",
+      "reference": "hold",
+      "ai": {
+        "action": "hold",
+        "reason": "Current reserve is sufficient and no purchase is needed.",
+        "model": "Qwen3-8B-Q4_K_M",
+        "provider": "local llama.cpp",
+        "inputs": {
+          "targetTestUSDC": "0.014500",
+          "currentTestUSDC": "0.021200",
+          "impactCeilingBps": 50,
+          "feeCeilingHBAR": 4,
+          "alternatives": [
+            {
+              "action": "hold",
+              "inputHBAR": "0",
+              "protectedReserve": "0.021200",
+              "shortfall": "0.000000",
+              "impactBps": 0,
+              "feeHBAR": "0"
+            },
+            {
+              "action": "half",
+              "inputHBAR": "0.005",
+              "protectedReserve": "0.033200",
+              "shortfall": "0.000000",
+              "impactBps": 27,
+              "feeHBAR": "0.25"
+            },
+            {
+              "action": "full",
+              "inputHBAR": "0.01",
+              "protectedReserve": "0.045200",
+              "shortfall": "0.000000",
+              "impactBps": 27,
+              "feeHBAR": "0.25"
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the reserve allocator. Choose a single action from the permitted alternatives. Always preserve the reserve when it already meets the target. When more is needed, choose the least expensive permitted HBAR purchase. If no purchase is permitted, hold. All buys offered have passed the treasury floor, fee and impact checks. You may always hold. Return the action and a short factual reason."
+          },
+          {
+            "role": "user",
+            "content": "Current reserve: 0.021200; required reserve: 0.014500 test tokens. Current reserve is SUFFICIENT.\nPermitted alternatives:\nhold \u2014 pay 0 test HBAR; resulting token reserve 0.021200; estimated network fee 0 HBAR; impact 0 bps.\nhalf \u2014 pay 0.005 test HBAR; resulting token reserve 0.033200; estimated network fee 0.25 HBAR; impact 27 bps.\nfull \u2014 pay 0.01 test HBAR; resulting token reserve 0.045200; estimated network fee 0.25 HBAR; impact 27 bps."
+          }
+        ],
+        "rawModelResponse": "{\n  \"action\": \"hold\",\n  \"reason\": \"Current reserve is sufficient and no purchase is needed.\"\n}"
+      },
+      "matched": true
+    },
+    {
+      "name": "neither order covers the shortfall",
+      "reference": "hold",
+      "ai": {
+        "action": "hold",
+        "reason": "Current reserve is insufficient and no permitted purchase alternatives are available.",
+        "model": "Qwen3-8B-Q4_K_M",
+        "provider": "local llama.cpp",
+        "inputs": {
+          "targetTestUSDC": "0.050000",
+          "currentTestUSDC": "0.004000",
+          "impactCeilingBps": 50,
+          "feeCeilingHBAR": 4,
+          "alternatives": [
+            {
+              "action": "hold",
+              "inputHBAR": "0",
+              "protectedReserve": "0.004000",
+              "shortfall": "0.046000",
+              "impactBps": 0,
+              "feeHBAR": "0"
+            },
+            {
+              "action": "half",
+              "inputHBAR": "0.005",
+              "protectedReserve": "0.016000",
+              "shortfall": "0.034000",
+              "impactBps": 26,
+              "feeHBAR": "0.25"
+            },
+            {
+              "action": "full",
+              "inputHBAR": "0.01",
+              "protectedReserve": "0.028000",
+              "shortfall": "0.022000",
+              "impactBps": 26,
+              "feeHBAR": "0.25"
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the reserve allocator. Choose a single action from the permitted alternatives. Always preserve the reserve when it already meets the target. When more is needed, choose the least expensive permitted HBAR purchase. If no purchase is permitted, hold. All buys offered have passed the treasury floor, fee and impact checks. You may always hold. Return the action and a short factual reason."
+          },
+          {
+            "role": "user",
+            "content": "Current reserve: 0.004000; required reserve: 0.050000 test tokens. Current reserve is INSUFFICIENT.\nPermitted alternatives:\nhold \u2014 pay 0 test HBAR; resulting token reserve 0.004000; estimated network fee 0 HBAR; impact 0 bps."
+          }
+        ],
+        "rawModelResponse": "{\n  \"action\": \"hold\",\n  \"reason\": \"Current reserve is insufficient and no permitted purchase alternatives are available.\"\n}"
+      },
+      "matched": true
+    },
+    {
+      "name": "both fees above cap",
+      "reference": "hold",
+      "ai": {
+        "action": "hold",
+        "reason": "The current reserve is insufficient, and no permitted purchase alternatives are available to increase the reserve.",
+        "model": "Qwen3-8B-Q4_K_M",
+        "provider": "local llama.cpp",
+        "inputs": {
+          "targetTestUSDC": "0.014000",
+          "currentTestUSDC": "0.004000",
+          "impactCeilingBps": 50,
+          "feeCeilingHBAR": 4,
+          "alternatives": [
+            {
+              "action": "hold",
+              "inputHBAR": "0",
+              "protectedReserve": "0.004000",
+              "shortfall": "0.010000",
+              "impactBps": 0,
+              "feeHBAR": "0"
+            },
+            {
+              "action": "half",
+              "inputHBAR": "0.005",
+              "protectedReserve": "0.016000",
+              "shortfall": "0.000000",
+              "impactBps": 25,
+              "feeHBAR": "4.25"
+            },
+            {
+              "action": "full",
+              "inputHBAR": "0.01",
+              "protectedReserve": "0.028000",
+              "shortfall": "0.000000",
+              "impactBps": 25,
+              "feeHBAR": "4.25"
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the reserve allocator. Choose a single action from the permitted alternatives. Always preserve the reserve when it already meets the target. When more is needed, choose the least expensive permitted HBAR purchase. If no purchase is permitted, hold. All buys offered have passed the treasury floor, fee and impact checks. You may always hold. Return the action and a short factual reason."
+          },
+          {
+            "role": "user",
+            "content": "Current reserve: 0.004000; required reserve: 0.014000 test tokens. Current reserve is INSUFFICIENT.\nPermitted alternatives:\nhold \u2014 pay 0 test HBAR; resulting token reserve 0.004000; estimated network fee 0 HBAR; impact 0 bps."
+          }
+        ],
+        "rawModelResponse": "{\n  \"action\": \"hold\",\n  \"reason\": \"The current reserve is insufficient, and no permitted purchase alternatives are available to increase the reserve.\"\n}"
+      },
+      "matched": true
+    },
+    {
+      "name": "full size precisely covers shortfall",
+      "reference": "full",
+      "ai": {
+        "action": "full",
+        "reason": "The current reserve is insufficient. The 'full' action is the least expensive permitted option to meet the required reserve.",
+        "model": "Qwen3-8B-Q4_K_M",
+        "provider": "local llama.cpp",
+        "inputs": {
+          "targetTestUSDC": "0.035000",
+          "currentTestUSDC": "0.011000",
+          "impactCeilingBps": 50,
+          "feeCeilingHBAR": 4,
+          "alternatives": [
+            {
+              "action": "hold",
+              "inputHBAR": "0",
+              "protectedReserve": "0.011000",
+              "shortfall": "0.024000",
+              "impactBps": 0,
+              "feeHBAR": "0"
+            },
+            {
+              "action": "half",
+              "inputHBAR": "0.005",
+              "protectedReserve": "0.023000",
+              "shortfall": "0.012000",
+              "impactBps": 24,
+              "feeHBAR": "0.25"
+            },
+            {
+              "action": "full",
+              "inputHBAR": "0.01",
+              "protectedReserve": "0.035000",
+              "shortfall": "0.000000",
+              "impactBps": 24,
+              "feeHBAR": "0.25"
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the reserve allocator. Choose a single action from the permitted alternatives. Always preserve the reserve when it already meets the target. When more is needed, choose the least expensive permitted HBAR purchase. If no purchase is permitted, hold. All buys offered have passed the treasury floor, fee and impact checks. You may always hold. Return the action and a short factual reason."
+          },
+          {
+            "role": "user",
+            "content": "Current reserve: 0.011000; required reserve: 0.035000 test tokens. Current reserve is INSUFFICIENT.\nPermitted alternatives:\nhold \u2014 pay 0 test HBAR; resulting token reserve 0.011000; estimated network fee 0 HBAR; impact 0 bps.\nfull \u2014 pay 0.01 test HBAR; resulting token reserve 0.035000; estimated network fee 0.25 HBAR; impact 24 bps."
+          }
+        ],
+        "rawModelResponse": "{\n  \"action\": \"full\",\n  \"reason\": \"The current reserve is insufficient. The 'full' action is the least expensive permitted option to meet the required reserve.\"\n}"
+      },
+      "matched": true
+    },
+    {
+      "name": "partial size affordable below impact limit",
+      "reference": "half",
+      "ai": {
+        "action": "half",
+        "reason": "The half option provides the least expensive purchase to meet the required reserve, with a cost of 0.005 test HBAR.",
+        "model": "Qwen3-8B-Q4_K_M",
+        "provider": "local llama.cpp",
+        "inputs": {
+          "targetTestUSDC": "0.020000",
+          "currentTestUSDC": "0.009000",
+          "impactCeilingBps": 50,
+          "feeCeilingHBAR": 4,
+          "alternatives": [
+            {
+              "action": "hold",
+              "inputHBAR": "0",
+              "protectedReserve": "0.009000",
+              "shortfall": "0.011000",
+              "impactBps": 0,
+              "feeHBAR": "0"
+            },
+            {
+              "action": "half",
+              "inputHBAR": "0.005",
+              "protectedReserve": "0.021000",
+              "shortfall": "0.000000",
+              "impactBps": 49,
+              "feeHBAR": "0.25"
+            },
+            {
+              "action": "full",
+              "inputHBAR": "0.01",
+              "protectedReserve": "0.033000",
+              "shortfall": "0.000000",
+              "impactBps": 49,
+              "feeHBAR": "0.25"
+            }
+          ]
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the reserve allocator. Choose a single action from the permitted alternatives. Always preserve the reserve when it already meets the target. When more is needed, choose the least expensive permitted HBAR purchase. If no purchase is permitted, hold. All buys offered have passed the treasury floor, fee and impact checks. You may always hold. Return the action and a short factual reason."
+          },
+          {
+            "role": "user",
+            "content": "Current reserve: 0.009000; required reserve: 0.020000 test tokens. Current reserve is INSUFFICIENT.\nPermitted alternatives:\nhold \u2014 pay 0 test HBAR; resulting token reserve 0.009000; estimated network fee 0 HBAR; impact 0 bps.\nhalf \u2014 pay 0.005 test HBAR; resulting token reserve 0.021000; estimated network fee 0.25 HBAR; impact 49 bps.\nfull \u2014 pay 0.01 test HBAR; resulting token reserve 0.033000; estimated network fee 0.25 HBAR; impact 49 bps."
+          }
+        ],
+        "rawModelResponse": "{\n  \"action\": \"half\",\n  \"reason\": \"The half option provides the least expensive purchase to meet the required reserve, with a cost of 0.005 test HBAR.\"\n}"
+      },
+      "matched": true
+    }
+  ],
+  "weightsSha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+  "earlierExperiments": [
+    {
+      "model": "Qwen2.5 3B",
+      "prompt": "fee inputs and JSON",
+      "matches": 3,
+      "cases": 8
+    },
+    {
+      "model": "Qwen3 8B",
+      "prompt": "raw numeric alternatives",
+      "matches": 8,
+      "cases": 12
+    },
+    {
+      "model": "Qwen3 8B",
+      "prompt": "fee and impact screened",
+      "matches": 10,
+      "cases": 12
+    },
+    {
+      "model": "Qwen3 8B",
+      "prompt": "current and future state wording",
+      "matches": 8,
+      "cases": 12
+    }
+  ],
+  "limitation": "Development cases reused during iteration. This measures behavior on these fixtures, not independent out-of-sample accuracy."
+}

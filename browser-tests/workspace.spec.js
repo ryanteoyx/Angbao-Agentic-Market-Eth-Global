@@ -27,3 +27,10 @@ test('planner receipt links to the independently readable testnet result',async(
  await page.goto('/');await page.getByRole('button',{name:'Partner connections'}).click();
  await expect(page.getByRole('link',{name:'View planner swap receipt'})).toHaveAttribute('href','https://testnet.mirrornode.hedera.com/api/v1/contracts/results/0xaac80942daa290738d1322f530dfaaaec824d4ff6d3a0764e7bd63eccc2be0f3');
 });
+test('Hedera evidence connects the AI size, settlement and distinct prior runs',async({page})=>{
+ await page.goto('/');await page.getByRole('button',{name:'Partner connections'}).click();
+ const card=page.locator('section').filter({has:page.getByRole('heading',{name:'Treasury reserve decision'})}).last();
+ await expect(card).toContainText('AI selected 0.00500000 test HBAR');await expect(card).toContainText('0.035741');await expect(card).toContainText('0.25040862');
+ await expect(card.getByRole('link',{name:'Verify AI-selected swap on Hedera'})).toHaveAttribute('href',/0xc8daded12408c28b71f9a234af380f539728d565b7428c996fbe958d9a6c211a$/);
+ await expect(page.getByText('None · agent chose hold')).toBeVisible();await expect(page.getByRole('link',{name:'View planner swap receipt'})).toBeVisible();
+});
