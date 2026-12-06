@@ -86,3 +86,7 @@ The evidence supports supervised decision review. These results do not establish
 When the operator explicitly selects `ANGBAO_DECISION_METHOD=reserve-planner`, the treasury uses a fixed reserve policy. It compares hold, half and full, checks the route, expiry, cost and size limits, and selects the smallest permitted purchase that reaches the protected reserve target. It holds when the target is already met or cannot be reached. This method does not call a language model or change its earlier decision.
 
 The [read-only preview](evidence/planner-preview.json) shows the planner's decision for the funded treasury. Run `cli.mjs decide` with the reserve account and target configured to reproduce with fresh quotes. The separate execute command requires explicit operator authorization to use this decision method. Attribute any resulting transaction to the rule-based planner.
+
+### Settled owner-authorized planner run
+
+The [reconciled receipt](evidence/planner-settlement.json) records the separate deterministic planner run. It spent 0.01 test HBAR, received 0.023821 test USDC, and paid 0.25184775 test HBAR in network fees. The treasury's target was 0.015 test USDC. HashScan and mirror-node URLs are included in the record. The earlier model decision remains a hold with no model-selected transaction.
