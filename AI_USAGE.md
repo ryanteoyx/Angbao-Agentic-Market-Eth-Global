@@ -1,0 +1,2 @@
+# AI assistance
+The human owner supplied the financial thesis, reference discussion, illustrative scenario, brand palette, typography, design direction, partner priorities and delivery requirements. Codex assisted with source review, architecture, code, verification and documentation. This is substantial AI assistance. Do not attribute generated code to individual teammates. Record actual human reviews and tests before submission.
