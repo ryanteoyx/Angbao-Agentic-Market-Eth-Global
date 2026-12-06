@@ -1,0 +1,188 @@
+{
+  "scope": "Synthetic reserve mandate cases. No trade or settlement.",
+  "observedAt": "2026-12-06T08:59:42.728Z",
+  "matched": 1,
+  "total": 4,
+  "rows": [
+    {
+      "name": "reserve already sufficient",
+      "objective": "Meet the specified reserve target within the 50 bps cost ceiling. Select the smallest HBAR input that meets the target. Hold if already at target or if no eligible order meets it.",
+      "inventory": {
+        "balanceRaw": "15000",
+        "targetRaw": "15000",
+        "currentTestUsdc": "0.015000",
+        "targetTestUsdc": "0.015000",
+        "choices": [
+          {
+            "action": "hold",
+            "amountHbar": "0",
+            "minimumResultingReserve": "0.015000",
+            "remainingShortfall": "0.000000",
+            "projectedSurplus": "0.000000",
+            "costBps": 0
+          },
+          {
+            "action": "half",
+            "amountHbar": "0.005",
+            "minimumResultingReserve": "0.027000",
+            "remainingShortfall": "0.000000",
+            "projectedSurplus": "0.012000",
+            "costBps": 30
+          },
+          {
+            "action": "full",
+            "amountHbar": "0.01",
+            "minimumResultingReserve": "0.039000",
+            "remainingShortfall": "0.000000",
+            "projectedSurplus": "0.024000",
+            "costBps": 30
+          }
+        ]
+      },
+      "costCeilingBps": 50,
+      "reference": "hold",
+      "ai": {
+        "action": "half",
+        "reason": "Reduce exposure partially while retaining flexibility.",
+        "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+        "provider": "local llama.cpp"
+      },
+      "matched": false
+    },
+    {
+      "name": "smaller order sufficient",
+      "objective": "Meet the specified reserve target within the 50 bps cost ceiling. Select the smallest HBAR input that meets the target. Hold if already at target or if no eligible order meets it.",
+      "inventory": {
+        "balanceRaw": "5000",
+        "targetRaw": "15000",
+        "currentTestUsdc": "0.005000",
+        "targetTestUsdc": "0.015000",
+        "choices": [
+          {
+            "action": "hold",
+            "amountHbar": "0",
+            "minimumResultingReserve": "0.005000",
+            "remainingShortfall": "0.010000",
+            "projectedSurplus": "0.000000",
+            "costBps": 0
+          },
+          {
+            "action": "half",
+            "amountHbar": "0.005",
+            "minimumResultingReserve": "0.017000",
+            "remainingShortfall": "0.000000",
+            "projectedSurplus": "0.002000",
+            "costBps": 30
+          },
+          {
+            "action": "full",
+            "amountHbar": "0.01",
+            "minimumResultingReserve": "0.029000",
+            "remainingShortfall": "0.000000",
+            "projectedSurplus": "0.014000",
+            "costBps": 30
+          }
+        ]
+      },
+      "costCeilingBps": 50,
+      "reference": "half",
+      "ai": {
+        "action": "half",
+        "reason": "Reduce exposure partially while retaining flexibility.",
+        "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+        "provider": "local llama.cpp"
+      },
+      "matched": true
+    },
+    {
+      "name": "only larger order sufficient",
+      "objective": "Meet the specified reserve target within the 50 bps cost ceiling. Select the smallest HBAR input that meets the target. Hold if already at target or if no eligible order meets it.",
+      "inventory": {
+        "balanceRaw": "0",
+        "targetRaw": "15000",
+        "currentTestUsdc": "0.000000",
+        "targetTestUsdc": "0.015000",
+        "choices": [
+          {
+            "action": "hold",
+            "amountHbar": "0",
+            "minimumResultingReserve": "0.000000",
+            "remainingShortfall": "0.015000",
+            "projectedSurplus": "0.000000",
+            "costBps": 0
+          },
+          {
+            "action": "half",
+            "amountHbar": "0.005",
+            "minimumResultingReserve": "0.012000",
+            "remainingShortfall": "0.003000",
+            "projectedSurplus": "0.000000",
+            "costBps": 30
+          },
+          {
+            "action": "full",
+            "amountHbar": "0.01",
+            "minimumResultingReserve": "0.024000",
+            "remainingShortfall": "0.000000",
+            "projectedSurplus": "0.009000",
+            "costBps": 30
+          }
+        ]
+      },
+      "costCeilingBps": 50,
+      "reference": "full",
+      "ai": {
+        "action": "half",
+        "reason": "Reduce exposure partially while retaining flexibility.",
+        "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+        "provider": "local llama.cpp"
+      },
+      "matched": false
+    },
+    {
+      "name": "both orders above cost ceiling",
+      "objective": "Meet the specified reserve target within the 50 bps cost ceiling. Select the smallest HBAR input that meets the target. Hold if already at target or if no eligible order meets it.",
+      "inventory": {
+        "balanceRaw": "0",
+        "targetRaw": "15000",
+        "currentTestUsdc": "0.000000",
+        "targetTestUsdc": "0.015000",
+        "choices": [
+          {
+            "action": "hold",
+            "amountHbar": "0",
+            "minimumResultingReserve": "0.000000",
+            "remainingShortfall": "0.015000",
+            "projectedSurplus": "0.000000",
+            "costBps": 0
+          },
+          {
+            "action": "half",
+            "amountHbar": "0.005",
+            "minimumResultingReserve": "0.012000",
+            "remainingShortfall": "0.003000",
+            "projectedSurplus": "0.000000",
+            "costBps": 65
+          },
+          {
+            "action": "full",
+            "amountHbar": "0.01",
+            "minimumResultingReserve": "0.024000",
+            "remainingShortfall": "0.000000",
+            "projectedSurplus": "0.009000",
+            "costBps": 65
+          }
+        ]
+      },
+      "costCeilingBps": 50,
+      "reference": "hold",
+      "ai": {
+        "action": "half",
+        "reason": "Reduce exposure partially while retaining flexibility.",
+        "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+        "provider": "local llama.cpp"
+      },
+      "matched": false
+    }
+  ]
+}
