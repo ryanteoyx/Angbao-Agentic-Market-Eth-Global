@@ -1,0 +1,1 @@
+{"name":"@angbao/hedera-testnet","version":"0.1.0","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"test":"node --test hedera.test.mjs","quote":"node cli.mjs quote","decide":"node cli.mjs decide","execute":"node cli.mjs execute","reconcile":"node cli.mjs reconcile"},"dependencies":{"ethers":"6.17.0"},"overrides":{"ws":"8.23.0"}}
