@@ -1,5 +1,6 @@
 import {mkdir,readFile,writeFile,open} from 'node:fs/promises';
 import path from 'node:path';
+import {planReserve,reserveObjective} from './planner.mjs';
 import{currentReserve,alternatives}from'./reserve.mjs';
 import {getHederaQuote,parseHbar,units,address,CHAIN_ID,RPC,ROUTER_ID,WRAPPED_ID,USDC_ID,MIRROR} from './read.mjs';
 import {checkPolicy,nextQuoteOK,recommend} from './policy.mjs';
@@ -20,14 +21,15 @@ async function main(){
   if(size>100000000n||size<2000n)throw Error('Choose a testnet maximum size from 0.00002 to 1 HBAR');
   const impact=Number(process.env.ANGBAO_MAX_IMPACT_BPS ?? '50');
   if(!Number.isInteger(impact)||impact<0||impact>100)throw Error('Cost ceiling must be an integer from 0 to 100 bps');
-  const objective=process.env.ANGBAO_OBJECTIVE || 'Reduce the residual HBAR inventory to test USDC within the authorized size and cost ceiling; evaluate whether half-size or hold is preferable.';
+  const planner=process.env.ANGBAO_DECISION_METHOD==='reserve-planner';
+  const objective=planner?reserveObjective:process.env.ANGBAO_OBJECTIVE || 'Reduce the residual HBAR inventory to test USDC within the authorized size and cost ceiling; evaluate whether half-size or hold is preferable.';
   const [full, half]=await Promise.all([getHederaQuote(amount),getHederaQuote(units(size/2n,8))]);
   const reserve=process.env.ANGBAO_RESERVE_TARGET_USDC ? await currentReserve(process.env.ANGBAO_RESERVE_ACCOUNT||'',process.env.ANGBAO_RESERVE_TARGET_USDC):null;
   const inventory=reserve?{...reserve,targetTestUsdc:units(reserve.targetRaw,6),currentTestUsdc:units(reserve.balanceRaw,6),choices:alternatives(reserve,{full,half})}:null;
-  const ai=await recommend({objective,quotes:{full,half,costCeilingBps:impact,inventory}});
-  const evidence={version:1,network:'Hedera testnet',createdAt:now(),objective,...(inventory?{inventory}:{}),authorizedHbar:amount,impactLimitBps:impact,ai,quotes:{full,half}};
-  if(ai.action==='hold'){emit({...evidence,status:'held',reason:ai.reason});return;}
-  const q=ai.action==='full'?full:half, mandate={size:ai.action,maxHbar:amount,impactLimitBps:impact};
+  const decision=planner?planReserve(reserve,{full,half},amount,impact):await recommend({objective,quotes:{full,half,costCeilingBps:impact,inventory}});
+  const evidence={version:1,network:'Hedera testnet',createdAt:now(),objective,...(inventory?{inventory}:{}),authorizedHbar:amount,impactLimitBps:impact,...(planner?{planner:decision}:{ai:decision}),quotes:{full,half}};
+  if(decision.action==='hold'){emit({...evidence,status:'held',reason:decision.reason});return;}
+  const q=decision.action==='full'?full:half, mandate={size:decision.action,maxHbar:amount,impactLimitBps:impact};
   checkPolicy(q,mandate);
   if(command==='decide'){emit({...evidence,status:'recommended_only'});return;}
   if(rest[0]!=='--confirm-testnet'||!/^[a-zA-Z0-9_-]{1,64}$/.test(rest[1]??'')||rest.length!==2)throw Error('Execution requires --confirm-testnet and a unique decision ID');

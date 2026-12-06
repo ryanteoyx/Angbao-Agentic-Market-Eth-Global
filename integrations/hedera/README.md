@@ -80,3 +80,9 @@ ANGBAO_LLAMA_MODEL=Qwen2.5-0.5B-Instruct-Q4_K_M node evaluate-inventory.mjs
 ```
 
 The evidence supports supervised decision review. These results do not establish that the model should receive independent capital authority or that it executed a swap.
+
+### Separate rule-based reserve planner
+
+When the operator explicitly selects `ANGBAO_DECISION_METHOD=reserve-planner`, the treasury uses a fixed reserve policy. It compares hold, half and full, checks the route, expiry, cost and size limits, and selects the smallest permitted purchase that reaches the protected reserve target. It holds when the target is already met or cannot be reached. This method does not call a language model or change its earlier decision.
+
+The [read-only preview](evidence/planner-preview.json) shows the planner's decision for the funded treasury. Run `cli.mjs decide` with the reserve account and target configured to reproduce with fresh quotes. The separate execute command requires explicit operator authorization to use this decision method. Attribute any resulting transaction to the rule-based planner.
