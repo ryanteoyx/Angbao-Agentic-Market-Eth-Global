@@ -6,14 +6,17 @@ export function assess(d){
  if(!d.sell)throw Error('Strategy A needs a positive sale amount.');
  const compatible=d.coordinated&&d.mandate.shared;
  const net=compatible?d.sell-d.buy:d.sell, amount=Math.abs(net), gross=d.sell+d.buy;
- const value=round(amount/120), cost=round(d.price+d.delay),delta=round(value-cost);
+ const overLimit=amount>d.mandate.limit;
+ // The replay can execute the requested size or hold. A report cannot authorize resizing.
+ const value=overLimit?0:round(amount/120), cost=round(d.price+d.delay),delta=round(value-cost);
  const fund=delta>0&&d.price<=d.mandate.budget;
  let action='Hold',reason='Existing evidence does not justify trading.';
  if(!compatible)reason='Separate review required for the two original instructions.';
  else if(!amount)reason='Offsetting intentions leave no external exposure.';
- else if(amount>d.mandate.limit)reason='Residual exceeds the treasury size limit.';
+ else if(overLimit)reason='Residual exceeds the treasury size limit.';
  else if(fund&&d.signal==='Favorable'){action=net>0?'Sell':'Buy';reason='The observed signal supports a bounded rebalance.'}
  else if(fund)reason='Adverse evidence favors waiting.';
- return {compatible,net,amount,gross,external:compatible?amount:gross,value,cost,delta,fund,action,reason,compared:compatible?Math.min(d.buy,d.sell):0};
+ const researchReason=overLimit?'The order exceeds the size limit. Neither signal outcome can authorize this order.':!amount?'No external order remains to investigate.':delta<=0?'Expected decision value does not exceed acquisition and delay costs.':!fund?'The report price exceeds the remaining research budget.':'The report can change an eligible decision and its price fits the budget.';
+ return {researchReason,compatible,net,amount,gross,external:compatible?amount:gross,value,cost,delta,fund,action,reason,compared:compatible?Math.min(d.buy,d.sell):0};
 }
 export function review(d){const r=assess(d);return {key:crypto.randomUUID(),at:new Date().toISOString(),decision:structuredClone(d),result:r,mode:'Scenario replay'};}
