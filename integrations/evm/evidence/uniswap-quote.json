@@ -1,0 +1,68 @@
+{
+  "status": "quoted",
+  "network": "Base Sepolia",
+  "chainId": 84532,
+  "pair": "WETH / test USDC",
+  "amountIn": "0.001",
+  "best": {
+    "fee": 3000,
+    "amountOut": "3.137677",
+    "gasEstimate": "92338",
+    "estimatedL2GasInUSDC": "0.001738",
+    "positiveAfterL2Gas": true,
+    "netAfterL2Gas": "3.135939",
+    "minOutAt50Bps": "3.121988"
+  },
+  "routes": [
+    {
+      "fee": 3000,
+      "amountOut": "3.137677",
+      "gasEstimate": "92338",
+      "estimatedL2GasInUSDC": "0.001738",
+      "positiveAfterL2Gas": true,
+      "netAfterL2Gas": "3.135939",
+      "minOutAt50Bps": "3.121988"
+    },
+    {
+      "fee": 100,
+      "amountOut": "2.960409",
+      "gasEstimate": "128410",
+      "estimatedL2GasInUSDC": "0.00228",
+      "positiveAfterL2Gas": true,
+      "netAfterL2Gas": "2.958129",
+      "minOutAt50Bps": "2.945606"
+    },
+    {
+      "fee": 500,
+      "amountOut": "2.951101",
+      "gasEstimate": "99558",
+      "estimatedL2GasInUSDC": "0.001762",
+      "positiveAfterL2Gas": true,
+      "netAfterL2Gas": "2.949339",
+      "minOutAt50Bps": "2.936345"
+    },
+    {
+      "fee": 10000,
+      "amountOut": "1.84803",
+      "gasEstimate": "98680",
+      "estimatedL2GasInUSDC": "0.001094",
+      "positiveAfterL2Gas": true,
+      "netAfterL2Gas": "1.846936",
+      "minOutAt50Bps": "1.838789"
+    }
+  ],
+  "attemptedFeeTiers": [
+    100,
+    500,
+    3000,
+    10000
+  ],
+  "blockNumber": "68119657",
+  "blockHash": "0x0c24ab40f03c81152b8ba5b247c25b5a45d199420c7a08ce41e7985ad7ef57df",
+  "observedAt": "2026-12-06T08:30:00.117Z",
+  "expiresAt": "2026-12-06T08:30:30.117Z",
+  "explorer": "https://sepolia.basescan.org/address/0xC5290058841028F1614F3A6F0F5816cAd0df5E27",
+  "blockExplorer": "https://sepolia.basescan.org/block/68119657",
+  "basis": "Same-block simulated exact-input quotes ranked by output less estimated L2 execution gas. L1 fees, approvals and realized fills excluded.",
+  "classification": "archived live testnet eth_call responses; not a transaction or current executable order"
+}
