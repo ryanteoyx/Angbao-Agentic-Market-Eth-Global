@@ -11,7 +11,7 @@ export function assess(d){
  const overLimit=amount>d.mandate.limit;
  // The replay can execute the requested size or hold. A report cannot authorize resizing.
  const value=overLimit?0:round(amount/(d.asset==='USDC'?120000:120)), cost=round(d.price+d.delay),delta=round(value-cost);
- const depth={value,price:d.price,delay:d.delay,agents:d.buy>0&&d.mandate.shared?['Strategy A','Strategy B']:['Strategy A'],decision:'Trade at the requested size or hold.'};
+ const depth={value,price:d.price,delay:d.delay,agents:d.buy>0&&compatible?['Strategy A','Strategy B']:['Strategy A'],decision:'Trade at the requested size or hold.'};
  const allocation=allocate(depth,d.mandate.budget);
  const beforeValue=d.sell>d.mandate.limit?0:round(d.sell/(d.asset==='USDC'?120000:120));
  const before=allocate({...depth,value:beforeValue,agents:['Strategy A']},d.mandate.budget);

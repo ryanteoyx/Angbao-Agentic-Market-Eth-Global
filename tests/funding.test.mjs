@@ -7,3 +7,9 @@ test('only funded window evidence can change the batch decision',()=>{
  for(const [signal,expected] of [['Open',/current batch/],['Delayed',/next batch/]])assert.match(review({...initial,windowSignal:signal}).result.windowOutcome,expected);
  assert.match(assess({...initial,price:.1,windowSignal:'Open'}).windowOutcome,/No settlement evidence/);
 });
+test('independent review does not assign the euro desk report to a second consumer',()=>{
+ for(const d of [{...initial,coordinated:false},{...initial,mandate:{...initial.mandate,shared:false}}]){
+  const a=assess(d).allocation;
+  assert.deepEqual(a.purchases,[{evidence:'depth',consumers:['Strategy A'],cost:.6}]);
+ }
+});
