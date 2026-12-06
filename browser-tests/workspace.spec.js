@@ -34,3 +34,9 @@ test('Hedera evidence connects the AI size, settlement and distinct prior runs',
  await expect(card.getByRole('link',{name:'Verify AI-selected swap on Hedera'})).toHaveAttribute('href',/0xc8daded12408c28b71f9a234af380f539728d565b7428c996fbe958d9a6c211a$/);
  await expect(page.getByText('None · agent chose hold')).toBeVisible();await expect(page.getByRole('link',{name:'View planner swap receipt'})).toBeVisible();
 });
+test('local invoice and reserve endpoints reach the JSON handlers',async({request})=>{
+ const bad=await request.get('/api/currency-quotes?receive=INVALID&amount=1000');
+ expect(bad.status()).toBe(400);expect(await bad.json()).toHaveProperty('reason');
+ const reserve=await request.post('/api/usdc-reserve');
+ expect(reserve.status()).toBe(405);expect(await reserve.json()).toHaveProperty('reason');
+});
