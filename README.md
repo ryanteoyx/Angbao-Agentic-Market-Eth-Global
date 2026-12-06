@@ -1,7 +1,7 @@
 # angbao.
 Ideas are cheap. Conviction isn't.
 
-Angbao helps a portfolio lead decide which research deserves funding and which financial intentions can be executed under a common mandate. Two strategies, one treasury, a decision record.
+Angbao helps a portfolio lead decide which research deserves funding and which financial intentions can be executed under a common mandate. The decision room asks which agent gets the next research dollar. Its default simulation funds euro obligations from a USDC treasury.
 
 ## Event provenance
 This new implementation begins in this repository. The team supplied a December 6 planning discussion and six Markdown planning notes before implementation. No prior Angbao application code, brand assets or customer data were imported. Event eligibility is subject to organizer review. No partner qualification, live settlement or financial performance is implied.
@@ -21,7 +21,7 @@ npx playwright test
 Open the local URL Vite prints. Compare Independent and Coordinated, inspect the research estimate, edit strategy size or the mandate, save a replay, then reopen it in Run history. Browser-local storage is confined to the current origin and browser. Decisions are not synchronized between teammates. Partner connections reads real public test networks through three server functions. There is no hosted signing endpoint.
 
 ## How decisions work
-The illustrative two-state model assigns a 50% chance to each depth state. At 120 HBAR, a trade's assumed payoffs are +$4 and −$6 and a signal classifies either state correctly 80% of the time. The best unaided action is hold. Following a favorable signal has $2 expected value, occurs half the time, and gives $1 gross expected decision value. The model scales payoffs linearly with relevant exposure. After a compatible 60 HBAR purchase offsets a 120 HBAR sale in one treasury, gross research value falls to $0.50 against $0.70 acquisition and delay. The simulation switches to Skip. Independent mode values research for the sell desk only and withholds combined execution. No synthetic savings are booked as P&L.
+The default two-desk simulation compares a 120,000 USDC sale against a 60,000 USDC purchase. With a shared $0.60 budget, the opposing intent changes which research gets funded. Try the shared-report scenario, compare USDC/EURC currency quotes, simulate an invoice swap, or replay the November market observations. See the [research allocation, currency routing and historical replay methods](docs/treasury-workflow.md). Historical HBAR records retain their original units and provenance.
 
 ## Partner evidence
 - [Hedera adapter and operator](integrations/hedera/README.md). [Agent decision record](integrations/hedera/evidence/local-ai-decision.json). A local Qwen model evaluated two observed testnet quotes and chose hold. A separate owner-authorized [rule-based reserve planner swap](integrations/hedera/evidence/planner-settlement.json) settled on testnet. The neural model did not select or execute that transaction.
