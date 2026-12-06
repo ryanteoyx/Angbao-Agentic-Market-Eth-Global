@@ -63,3 +63,6 @@ The tests exercise the quote ABI and network identity, stale blocks, unexpected 
 - [Hedera testnet v1 router](https://hashscan.io/testnet/contract/0.0.19264), [pool](https://hashscan.io/testnet/contract/0.0.2661044), and [output token](https://hashscan.io/testnet/token/0.0.5449)
 - [Hedera Mirror Node](https://testnet.mirrornode.hedera.com/api/v1/docs/) and [Hedera JSON-RPC Relay](https://github.com/hashgraph/hedera-json-rpc-relay)
 - [Official eligibility](https://ethglobal.com/events/agenticmarkets/prizes/hedera)
+
+### Funded account observation
+The test treasury received 10 test HBAR. The owner associated test USDC. The [setup evidence](evidence/account-setup.json) distinguishes this real administrative transaction from a DeFi action. In its [first funded decision](evidence/funded-hold.json), the model chose hold. No token balance or transaction receipt should be attributed to an unexecuted proposal.
