@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "network": "Hedera testnet",
+  "createdAt": "2026-12-06T08:39:45.661Z",
+  "objective": "Maintain a test treasury inventory target of 0.015 test USDC. The desk has a 0.01 test HBAR input budget and separately allocated testnet network fees. Compare the observed inventory shortage and protected resulting reserves for hold, half and full; prioritize meeting the inventory requirement within the size and cost bounds, then minimize external volume. Waiting is admissible if quotes or mandate do not support acquisition. No investment profit objective.",
+  "inventory": {
+    "account": "0.0.11759455",
+    "token": "0.0.5449",
+    "targetRaw": "15000",
+    "balanceRaw": "0",
+    "observedAt": "2026-12-06T08:39:34.709Z",
+    "targetTestUsdc": "0.015000",
+    "currentTestUsdc": "0.000000",
+    "choices": [
+      {
+        "action": "hold",
+        "amountHbar": "0",
+        "minimumResultingReserve": "0.000000",
+        "remainingShortfall": "0.015000",
+        "projectedSurplus": "0.000000",
+        "costBps": 0
+      },
+      {
+        "action": "half",
+        "amountHbar": "0.00500000",
+        "minimumResultingReserve": "0.011949",
+        "remainingShortfall": "0.003051",
+        "projectedSurplus": "0.000000",
+        "costBps": 30
+      },
+      {
+        "action": "full",
+        "amountHbar": "0.01",
+        "minimumResultingReserve": "0.023900",
+        "remainingShortfall": "0.000000",
+        "projectedSurplus": "0.008900",
+        "costBps": 30
+      }
+    ]
+  },
+  "authorizedHbar": "0.01",
+  "impactLimitBps": 50,
+  "ai": {
+    "action": "hold",
+    "reason": "Preserve current exposure pending further evidence.",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "provider": "local llama.cpp"
+  },
+  "quotes": {
+    "full": {
+      "venue": "SaucerSwap V1",
+      "network": "Hedera testnet",
+      "chainId": 296,
+      "block": 43997649,
+      "observedAt": "2026-12-06T08:39:28.000Z",
+      "expiresAt": "2026-12-06T08:40:28.000Z",
+      "amountHbar": "0.01",
+      "amountTinybar": "1000000",
+      "expectedUsdc": "0.024021",
+      "minUsdc": "0.023900",
+      "minUsdcRaw": "23900",
+      "slippageLimitBps": 50,
+      "priceImpactBps": 30,
+      "priceImpactDefinition": "Quoted loss relative to reserve mid-price, including AMM fees; rounded toward zero",
+      "availableHbar": "131293.74722343",
+      "availableUsdc": "316341.140435",
+      "inputId": "0.0.15058",
+      "outputId": "0.0.5449",
+      "routerId": "0.0.19264",
+      "poolId": "0.0.2661044",
+      "routerUrl": "https://hashscan.io/testnet/contract/0.0.19264",
+      "poolUrl": "https://hashscan.io/testnet/contract/0.0.2661044"
+    },
+    "half": {
+      "venue": "SaucerSwap V1",
+      "network": "Hedera testnet",
+      "chainId": 296,
+      "block": 43997649,
+      "observedAt": "2026-12-06T08:39:28.000Z",
+      "expiresAt": "2026-12-06T08:40:28.000Z",
+      "amountHbar": "0.00500000",
+      "amountTinybar": "500000",
+      "expectedUsdc": "0.012010",
+      "minUsdc": "0.011949",
+      "minUsdcRaw": "11949",
+      "slippageLimitBps": 50,
+      "priceImpactBps": 30,
+      "priceImpactDefinition": "Quoted loss relative to reserve mid-price, including AMM fees; rounded toward zero",
+      "availableHbar": "131293.74722343",
+      "availableUsdc": "316341.140435",
+      "inputId": "0.0.15058",
+      "outputId": "0.0.5449",
+      "routerId": "0.0.19264",
+      "poolId": "0.0.2661044",
+      "routerUrl": "https://hashscan.io/testnet/contract/0.0.19264",
+      "poolUrl": "https://hashscan.io/testnet/contract/0.0.2661044"
+    }
+  },
+  "status": "held",
+  "reason": "Preserve current exposure pending further evidence."
+}

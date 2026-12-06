@@ -1,0 +1,14 @@
+{
+  "network": "Hedera testnet",
+  "chainId": 296,
+  "account": "0.0.11759455",
+  "asset": "0.0.5449",
+  "funding": [],
+  "fundingTransaction": "0.0.2-1796546100-500560717",
+  "tokenAssociationHash": "0xabeb53b9bdbda5170853d200b7dd7fd579bef42a0d4c7fe85a90f954e9b1102b",
+  "associationResult": "SUCCESS",
+  "associationTimestamp": "1796546186.926838286",
+  "explorer": "https://hashscan.io/testnet/transaction/0xabeb53b9bdbda5170853d200b7dd7fd579bef42a0d4c7fe85a90f954e9b1102b",
+  "mirror": "https://testnet.mirrornode.hedera.com/api/v1/contracts/results/0xabeb53b9bdbda5170853d200b7dd7fd579bef42a0d4c7fe85a90f954e9b1102b",
+  "scope": "Testnet account setup. Token association is not a swap or a DeFi prize receipt."
+}
