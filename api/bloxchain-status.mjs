@@ -1,4 +1,5 @@
 // Public read-only verification. Signing keys belong to the separate local operator CLI.
+import record from '../integrations/evm/evidence/base-sepolia-governance.json' with {type:'json'};
 export const FACTORY='0xd0B7fb73518a6F02A06213c909EcB9F410C48Da8', IMPLEMENTATION='0xcD82b509a099B69e612eBC8c20bBe9f900b17402';
 const USDC='0x036CbD53842c5426634e7929541eC2318f3dCF7e', EXPLORER='https://sepolia.basescan.org', EVENT='0x9c24f54c84c9dc02f5a31e02e7efab3638e2c2364bed59035fee5a11e8a7f88b';
 const addr=x=>String(x||'').toLowerCase(), word=x=>addr(x).replace(/^0x/,'').padStart(64,'0'), same=(a,b)=>addr(a)===addr(b);
@@ -33,6 +34,6 @@ export async function governanceStatus(env=process.env,rpc=request) {
 }
 export default async function handler(req,res) {
  if(req.method!=='GET'){res.setHeader('Allow','GET');return res.status(405).json({status:'unavailable',reason:'GET only'});}
- try{const v=await governanceStatus();res.setHeader('Cache-Control','public, max-age=0, s-maxage=15');return res.status(200).json(v);}
+ try{const settings=['BLOX_ACCOUNT_ADDRESS','BLOX_ALLOWED_TX','BLOX_DENIED_TX'].some(k=>process.env[k])?process.env:{BLOX_ACCOUNT_ADDRESS:record.account,BLOX_ALLOWED_TX:record.allowed,BLOX_DENIED_TX:record.denied};const v=await governanceStatus(settings);res.setHeader('Cache-Control','public, max-age=0, s-maxage=15');return res.status(200).json(v);}
  catch{res.setHeader('Cache-Control','no-store');return res.status(503).json({status:'unavailable',reason:'Base Sepolia chain evidence unavailable.'});}
 }
