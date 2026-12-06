@@ -7,7 +7,7 @@
 1. 0:00–0:20. Introduce the lead managing one treasury. Open Treasury rebalance. Two proposals ask to sell 120 and buy 60 HBAR.
 2. 0:20–0:55. Select Independent. Inspect the $1 expected information value against $0.70 of acquisition and delay. Select Coordinated. The 60 HBAR residual makes the same report worth $0.50. Explain why it is skipped. Distinguish proportions, assumptions and simulated costs from observed evidence.
 3. 0:55–1:20. Open Treasury mandate, disallow coordination and show the separate-review decision. Restore it and save a replay. Open its run history.
-4. 1:20–1:55. Open Hedera partner connections. Show a fresh testnet quote. Show the recorded AI decision and outcome. Claim execution only after the actual decision record has a confirmed DeFi receipt. Never narrate the recorded hold as a swap.
+4. 1:20–1:55. Open Hedera partner connections. Show a fresh testnet quote. Show the recorded AI decision and outcome. Separately show the owner-authorized rule-based planner receipt (0.01 test HBAR input, 0.023821 test USDC received, 0.25184775 test HBAR fee). The earlier AI held and sent nothing.
 5. 1:55–2:20. Open Uniswap. Show how same-block routes rank after estimated L2 gas and where the quote expires. These are simulated public-chain contract calls.
 6. 2:20–2:45. Show ParticleCS authority. Open Partner connections → ParticleCS → Inspect deployment. Show the rejected researcher receipt and the completed broadcaster receipt. Both used identical owner-signed calldata. The USDC allowlist changed only after the authorized call. Finish on what the team spent or chose not to spend.
 

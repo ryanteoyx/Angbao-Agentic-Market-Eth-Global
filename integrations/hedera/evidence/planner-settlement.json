@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "network": "Hedera testnet",
+  "createdAt": "2026-12-06T09:11:23.839Z",
+  "objective": "Reach the specified test USDC reserve with the smallest permitted HBAR order. Hold when the target is met or no eligible order can meet it.",
+  "inventory": {
+    "account": "0.0.11759455",
+    "token": "0.0.5449",
+    "targetRaw": "15000",
+    "balanceRaw": "0",
+    "observedAt": "2026-12-06T09:11:23.839Z",
+    "targetTestUsdc": "0.015000",
+    "currentTestUsdc": "0.000000",
+    "choices": [
+      {
+        "action": "hold",
+        "amountHbar": "0",
+        "minimumResultingReserve": "0.000000",
+        "remainingShortfall": "0.015000",
+        "projectedSurplus": "0.000000",
+        "costBps": 0
+      },
+      {
+        "action": "half",
+        "amountHbar": "0.00500000",
+        "minimumResultingReserve": "0.011850",
+        "remainingShortfall": "0.003150",
+        "projectedSurplus": "0.000000",
+        "costBps": 30
+      },
+      {
+        "action": "full",
+        "amountHbar": "0.01",
+        "minimumResultingReserve": "0.023701",
+        "remainingShortfall": "0.000000",
+        "projectedSurplus": "0.008701",
+        "costBps": 30
+      }
+    ]
+  },
+  "authorizedHbar": "0.01",
+  "impactLimitBps": 50,
+  "planner": {
+    "method": "deterministic reserve planner",
+    "action": "full",
+    "reason": "Smallest permitted order whose protected minimum reaches the target.",
+    "choices": [
+      {
+        "size": "half",
+        "inputTinybar": "500000",
+        "eligible": true,
+        "meetsTarget": false
+      },
+      {
+        "size": "full",
+        "inputTinybar": "1000000",
+        "eligible": true,
+        "meetsTarget": true
+      }
+    ]
+  },
+  "quotes": {
+    "full": {
+      "venue": "SaucerSwap V1",
+      "network": "Hedera testnet",
+      "chainId": 296,
+      "block": 43998585,
+      "observedAt": "2026-12-06T09:11:17.000Z",
+      "expiresAt": "2026-12-06T09:12:17.000Z",
+      "amountHbar": "0.01",
+      "amountTinybar": "1000000",
+      "expectedUsdc": "0.023821",
+      "minUsdc": "0.023701",
+      "minUsdcRaw": "23701",
+      "slippageLimitBps": 50,
+      "priceImpactBps": 30,
+      "priceImpactDefinition": "Quoted loss relative to reserve mid-price, including AMM fees; rounded toward zero",
+      "availableHbar": "131844.75322977",
+      "availableUsdc": "315023.050547",
+      "inputId": "0.0.15058",
+      "outputId": "0.0.5449",
+      "routerId": "0.0.19264",
+      "poolId": "0.0.2661044",
+      "routerUrl": "https://hashscan.io/testnet/contract/0.0.19264",
+      "poolUrl": "https://hashscan.io/testnet/contract/0.0.2661044"
+    },
+    "half": {
+      "venue": "SaucerSwap V1",
+      "network": "Hedera testnet",
+      "chainId": 296,
+      "block": 43998585,
+      "observedAt": "2026-12-06T09:11:17.000Z",
+      "expiresAt": "2026-12-06T09:12:17.000Z",
+      "amountHbar": "0.00500000",
+      "amountTinybar": "500000",
+      "expectedUsdc": "0.011910",
+      "minUsdc": "0.011850",
+      "minUsdcRaw": "11850",
+      "slippageLimitBps": 50,
+      "priceImpactBps": 30,
+      "priceImpactDefinition": "Quoted loss relative to reserve mid-price, including AMM fees; rounded toward zero",
+      "availableHbar": "131844.75322977",
+      "availableUsdc": "315023.050547",
+      "inputId": "0.0.15058",
+      "outputId": "0.0.5449",
+      "routerId": "0.0.19264",
+      "poolId": "0.0.2661044",
+      "routerUrl": "https://hashscan.io/testnet/contract/0.0.19264",
+      "poolUrl": "https://hashscan.io/testnet/contract/0.0.2661044"
+    }
+  },
+  "decisionId": "reserve-planner-001",
+  "selectedQuote": {
+    "venue": "SaucerSwap V1",
+    "network": "Hedera testnet",
+    "chainId": 296,
+    "block": 43998586,
+    "observedAt": "2026-12-06T09:11:19.000Z",
+    "expiresAt": "2026-12-06T09:12:19.000Z",
+    "amountHbar": "0.01",
+    "amountTinybar": "1000000",
+    "expectedUsdc": "0.023821",
+    "minUsdc": "0.023701",
+    "minUsdcRaw": "23701",
+    "slippageLimitBps": 50,
+    "priceImpactBps": 30,
+    "priceImpactDefinition": "Quoted loss relative to reserve mid-price, including AMM fees; rounded toward zero",
+    "availableHbar": "131844.75322977",
+    "availableUsdc": "315023.050547",
+    "inputId": "0.0.15058",
+    "outputId": "0.0.5449",
+    "routerId": "0.0.19264",
+    "poolId": "0.0.2661044",
+    "routerUrl": "https://hashscan.io/testnet/contract/0.0.19264",
+    "poolUrl": "https://hashscan.io/testnet/contract/0.0.2661044"
+  },
+  "account": "0.0.11759455",
+  "recipient": "0x744773c1892D18944394515bf696f3eF60E8F79A",
+  "status": "confirmed",
+  "hash": "0xaac80942daa290738d1322f530dfaaaec824d4ff6d3a0764e7bd63eccc2be0f3",
+  "explorer": "https://hashscan.io/testnet/transaction/0xaac80942daa290738d1322f530dfaaaec824d4ff6d3a0764e7bd63eccc2be0f3",
+  "block": 43998590,
+  "gasUsed": "143913",
+  "feeWei": "251847750000000000",
+  "receiptObservedAt": "2026-12-06T09:11:38.061Z",
+  "settlement": {
+    "inputHbar": "0.01000000",
+    "outputTestUsdc": "0.023821",
+    "networkFeeHbar": "0.25184775",
+    "totalDebitHbar": "0.26184775",
+    "treasuryBalanceAfterTestUsdc": "0.023821",
+    "transactionId": "0.0.7314364-1796548284-156284277",
+    "consensusTimestamp": "1796548288.218507055",
+    "result": "SUCCESS",
+    "mirror": "https://testnet.mirrornode.hedera.com/api/v1/contracts/results/0xaac80942daa290738d1322f530dfaaaec824d4ff6d3a0764e7bd63eccc2be0f3"
+  }
+}
