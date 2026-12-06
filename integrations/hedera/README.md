@@ -68,3 +68,15 @@ The tests exercise the quote ABI and network identity, stale blocks, unexpected 
 The test treasury received 10 test HBAR. The owner associated test USDC. The [setup evidence](evidence/account-setup.json) distinguishes this real administrative transaction from a DeFi action. In its [first funded decision](evidence/funded-hold.json), the model chose hold. No token balance or transaction receipt should be attributed to an unexecuted proposal.
 
 For an inventory mandate, set ANGBAO_RESERVE_ACCOUNT and ANGBAO_RESERVE_TARGET_USDC (a positive fractional quantity of the test token). Angbao reads the associated token balance, calculates the protected resulting reserve for hold, half and full, and includes the shortfall and surplus for each alternative in the model context. Before signing, it rechecks account identity, unchanged token balance and outstanding need. [Funded inventory result](evidence/inventory-target-hold.json) records the model's hold against the supplied alternatives. A feasible swap is not evidence that the model selected it.
+
+### Does the model follow the reserve mandate?
+
+Four synthetic cases hold the order sizes constant and vary the opening reserve or permitted quote cost. The stated mandate selects the least input that reaches the target within the cost ceiling, otherwise hold. The reference actions, fixed before inference, are hold, half, full and hold. [Observed results](evidence/inventory-evaluation.json) show that the local 0.5B model chose hold four times. It met the reference in two cases. This is a small diagnostic for this one mandate and model. It does not estimate general trading accuracy. The displayed reason for an action is a fixed UI explanation.
+
+A [trial prompt](evidence/inventory-prompt-trial.patch) that explicitly labeled target and cost feasibility produced [four half-size choices](evidence/inventory-prompt-trial.json), meeting one reference. That trial was rejected. Neither evaluation loads credentials, signs anything or queries a trading venue. Reproduce the baseline from this directory with a running local llama.cpp server:
+
+```sh
+ANGBAO_LLAMA_MODEL=Qwen2.5-0.5B-Instruct-Q4_K_M node evaluate-inventory.mjs
+```
+
+The evidence supports supervised decision review. These results do not establish that the model should receive independent capital authority or that it executed a swap.
