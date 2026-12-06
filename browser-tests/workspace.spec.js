@@ -40,3 +40,19 @@ test('local invoice and reserve endpoints reach the JSON handlers',async({reques
  const reserve=await request.post('/api/usdc-reserve');
  expect(reserve.status()).toBe(405);expect(await reserve.json()).toHaveProperty('reason');
 });
+test('a price comparison restores the actual custom price after reload',async({page})=>{
+ await page.goto('/');await page.getByRole('button',{name:'Edit inputs'}).click();
+ await page.getByLabel('Liquidity research price · modeled USD').fill('0.42');
+ await page.getByRole('button',{name:'Save decision',exact:true}).click();
+ await page.getByText('Valuation assumptions and shared evidence').click();
+ await page.getByRole('button',{name:'Test $0.10 shared report'}).click();
+ await page.reload();await page.getByText('Valuation assumptions and shared evidence').click();
+ await page.getByRole('button',{name:'Restore $0.42 price'}).click();
+ await expect(page.getByText('$0.42 acquisition + $0.10 delay.',{exact:false})).toBeVisible();
+});
+test('snapshot names the distinct economics of the losing and winning requests',async({page})=>{
+ await page.goto('/');await page.getByRole('button',{name:'Save decision snapshot'}).click();
+ await page.getByRole('button',{name:'Run history'}).click();await page.locator('summary').first().click();
+ await expect(page.getByText(/Expected net value of that report/)).toContainText('-$0.20');
+ await expect(page.getByText(/Expected net value of the funded allocation/)).toContainText('$0.23');
+});
