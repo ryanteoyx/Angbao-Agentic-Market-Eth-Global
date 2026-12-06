@@ -4,12 +4,17 @@
 **How it works** A team can compare two strategies inside one treasury. The desk recomputes the value of buying intelligence after it determines the residual exposure. Research and execution stay within a mandate. The main example is a controlled scenario. Separate testnet adapters provide actual network observations, AI decision evidence, route comparison and account-governance verification. No live investment return is claimed.
 
 ## Walkthrough for recording
-1. Introduce the treasury lead. Show the euro desk selling 120,000 USDC and the dollar desk buying 60,000 USDC.
-2. Follow the competing requests through the shared $0.60 budget. Show how the same depth report falls from $1.00 to $0.50 of expected value. The settlement agent gets the next dollar. Test the cheaper shared report and save a replay.
-3. Compare the USDC required to receive 1,000 EURC. Simulate one invoice conversion. Explain that costs exclude gas and no wallet signs.
-4. Open the market replay. Show how the conclusion flips with invoice size under the same modeled costs.
-5. Inspect the confirmed half-size AI reserve decision and its independent mirror result. Preserve separate attribution for the older hold and planner swap.
-6. Show the denied and completed ParticleCS policy updates. Close on Uniswap fee-tier comparisons and the treasury decision those quotes could inform. Each partner record has its own network and scope.
+| Time | What the final screen recording shows |
+|---|---|
+| 0:00 | Start with independent desk orders. The liquidity report wins the shared budget. |
+| 0:17 | Click Coordinated. The remaining sale halves. The settlement check wins. |
+| 0:38 | Choose a hypothetical open window. The batch decision changes and FX stays on hold. Save the snapshot and inspect history. |
+| 1:02 | Show the separate Hedera reserve decision. The model chose half. The executor filled that bounded testnet swap. Open the mirror receipt at 1:35 and highlight SUCCESS at 1:42. |
+| 1:51 | Compare the rejected researcher and permitted broadcaster on ParticleCS. |
+| 2:07 | Review the separate 1,000 EURC invoice quote, then simulate it. |
+| 2:29 | Compare Uniswap fee tiers and return to the decision room. End at 2:48. |
+
+The historical market replay and shared-report price experiment are available for follow-up questions. Neither is required to follow the recorded decision.
 
 ## Before submitting
 - Confirm team formation, provenance, track eligibility and human contributions in the ETHGlobal dashboard.

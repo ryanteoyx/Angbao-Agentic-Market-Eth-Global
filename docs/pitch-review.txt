@@ -13,7 +13,7 @@ Here is a separate currency ticket. A supplier is due one thousand EURC. We comp
 
 Would the coordination actually pay? We replayed thirty November opening prices from Coinbase. At a thousand EURC per day the assumed coordination cost outweighs the modeled fee reduction. At ten thousand, the conclusion flips. Prices were observed. The orders and fees were simulated.
 
-Hedera anchors our reserve evidence. The Circle-listed test token has its own balance. The historical swap used a different test token. The original AI held. In a separate authorized run, a deterministic planner spent 0.01 test HBAR and received 0.023821 test USDC. The network fee exceeded the swap input.
+Hedera anchors our reserve evidence. In the recorded reserve decision the model chose half, the executor spent 0.005 test HBAR and the ledger confirmed success. The pool token is distinct from Circle-listed test USDC. The earlier AI hold and deterministic planner swap are separate runs.
 
 ParticleCS shows authority in action. Identical owner-signed instructions failed for a researcher and succeeded for the broadcaster. Both receipts are public. Uniswap shows route quality by comparing the same order across pools.
 
