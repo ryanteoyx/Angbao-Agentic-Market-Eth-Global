@@ -1,5 +1,6 @@
 import {mkdir,readFile,writeFile,open} from 'node:fs/promises';
 import path from 'node:path';
+import {reserveAgent} from './reserve-agent.mjs';
 import {planReserve,reserveObjective} from './planner.mjs';
 import{currentReserve,alternatives}from'./reserve.mjs';
 import {getHederaQuote,parseHbar,units,address,CHAIN_ID,RPC,ROUTER_ID,WRAPPED_ID,USDC_ID,MIRROR} from './read.mjs';
@@ -22,12 +23,14 @@ async function main(){
   const impact=Number(process.env.ANGBAO_MAX_IMPACT_BPS ?? '50');
   if(!Number.isInteger(impact)||impact<0||impact>100)throw Error('Cost ceiling must be an integer from 0 to 100 bps');
   const planner=process.env.ANGBAO_DECISION_METHOD==='reserve-planner';
-  const objective=planner?reserveObjective:process.env.ANGBAO_OBJECTIVE || 'Reduce the residual HBAR inventory to test USDC within the authorized size and cost ceiling; evaluate whether half-size or hold is preferable.';
+  const reserveAI=process.env.ANGBAO_DECISION_METHOD==='reserve-ai';
+  const objective=(planner||reserveAI)?reserveObjective:process.env.ANGBAO_OBJECTIVE || 'Reduce the residual HBAR inventory to test USDC within the authorized size and cost ceiling; evaluate whether half-size or hold is preferable.';
   const [full, half]=await Promise.all([getHederaQuote(amount),getHederaQuote(units(size/2n,8))]);
   const reserve=process.env.ANGBAO_RESERVE_TARGET_USDC ? await currentReserve(process.env.ANGBAO_RESERVE_ACCOUNT||'',process.env.ANGBAO_RESERVE_TARGET_USDC):null;
   const inventory=reserve?{...reserve,targetTestUsdc:units(reserve.targetRaw,6),currentTestUsdc:units(reserve.balanceRaw,6),choices:alternatives(reserve,{full,half})}:null;
-  const decision=planner?planReserve(reserve,{full,half},amount,impact):await recommend({objective,quotes:{full,half,costCeilingBps:impact,inventory}});
+  const decision=planner?planReserve(reserve,{full,half},amount,impact):reserveAI?await reserveAgent(inventory,impact):await recommend({objective,quotes:{full,half,costCeilingBps:impact,inventory}});
   const evidence={version:1,network:'Hedera testnet',createdAt:now(),objective,...(inventory?{inventory}:{}),authorizedHbar:amount,impactLimitBps:impact,...(planner?{planner:decision}:{ai:decision}),quotes:{full,half}};
+  if(reserveAI && decision.action!=='hold' && decision.action!==planReserve(reserve,{full,half},amount,impact).action){emit({...evidence,status:'vetoed',reason:'AI-selected size failed the owner mandate. No substitution or transaction.'});return;}
   if(decision.action==='hold'){emit({...evidence,status:'held',reason:decision.reason});return;}
   const q=decision.action==='full'?full:half, mandate={size:decision.action,maxHbar:amount,impactLimitBps:impact};
   checkPolicy(q,mandate);
