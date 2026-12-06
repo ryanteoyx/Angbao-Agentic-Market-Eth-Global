@@ -23,6 +23,8 @@ export function assess(d){
  else if(fund&&d.signal==='Favorable'){action=net>0?'Sell':'Buy';reason='The observed signal supports a bounded rebalance.'}
  else if(fund)reason='Adverse evidence favors waiting.';
  const researchReason=overLimit?'The order exceeds the size limit. Neither signal outcome can authorize this order.':!amount?'No external order remains to investigate.':delta<=0?'Expected decision value does not exceed acquisition and delay costs.':!fund?allocation.queue[0].reason:'The report can change an eligible decision and its price fits the budget.';
- return {allocation,before,researchReason,compatible,net,amount,gross,external:compatible?amount:gross,value,cost,delta,fund,action,reason,compared:compatible?Math.min(d.buy,d.sell):0};
+ const windowFunded=allocation.queue[1].status==='Fund';
+ const windowOutcome=!windowFunded?'Wait for the next batch. No settlement evidence was purchased.':d.windowSignal==='Open'?'Use the current batch in this simulation.':d.windowSignal==='Delayed'?'Wait for the next batch. The modeled signal indicates a delay.':'Await the funded settlement check.';
+ return {windowOutcome,allocation,before,researchReason,compatible,net,amount,gross,external:compatible?amount:gross,value,cost,delta,fund,action,reason,compared:compatible?Math.min(d.buy,d.sell):0};
 }
 export function review(d){const r=assess(d);return {key:crypto.randomUUID(),at:new Date().toISOString(),decision:structuredClone(d),result:r,mode:'Scenario replay'};}
