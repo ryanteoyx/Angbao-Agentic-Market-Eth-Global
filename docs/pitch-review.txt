@@ -1,38 +1,23 @@
-ANGBAO · PITCH CONTENT REVIEW
-For Ryan and Maxine • 6 December 2026 • Before narration
+ANGBAO · Treasury team pitch review
+Ideas are cheap. Conviction isn’t.
 
-THE PITCH
-A small investment team runs several agents against one treasury. Each can defend its own research request and trade. The portfolio lead still needs to know whether paying for those requests and executing those trades together serves the treasury.
+Angbao gives a small treasury team a shared decision before its agents spend research budget or commit financial capital.
 
-Angbao is the desk where that lead compares the agents’ intentions, funds evidence that could change a decision, and checks who can act. Its distinctive idea is that these choices change each other. Coordinating orders can make research less valuable. A mandate can make a cheaper plan unavailable.
+Which agent gets the next research dollar? Our customer is a treasury lead. The euro desk wants to sell 120,000 USDC to fund euro settlement. The dollar desk wants to buy 60,000 USDC for its own obligations. Each request makes sense alone.
 
-THE DECISION THE AUDIENCE SHOULD REMEMBER
-One strategy proposes selling 120 HBAR. Another proposes buying 60. Both want to learn about liquidity. Considering the sale alone, the report has $1.00 of expected decision value and costs $0.70 including delay. Under a common mandate, the intentions can offset and leave a proposed sale of 60 HBAR. The report’s expected value falls to $0.50. The team skips it and holds in this replay. The 60 HBAR is a residual intention. No one sold 60 HBAR.
+The first desk requests a liquidity report. In this replay it is worth one dollar. Acquisition and delay cost seventy cents. Under a sixty-cent cash budget, that request initially beats the settlement agent’s investigation. Then the dollar desk contributes its opposing intent. Risk confirms the same owner and window. The remaining exposure halves. The report is now worth fifty cents, at the same price. The allocator skips it and funds the settlement check. Five cents of acquisition budget remain.
 
-These values assume equally likely deep and thin markets, an 80%-accurate signal, and payoffs proportional to size. At 120 HBAR, a favorable reading has a 50% probability and a $2 conditional expected payoff (80% × $4 less 20% × $6). Only that reading triggers a trade, giving $1 expected decision value before cost. Halving the size halves that estimate.
+If both desks can use a cheaper depth report, the ranking changes again. One purchase serves both desks. Saving a replay preserves that budget allocation.
 
-WHAT CAN GO WRONG FOR THE GROUP?
-When separate owners prohibit an offset, Angbao sends both instructions for separate review. Even an authorized offset can be uneconomic. In the separate fixed-deadline benchmark, all policies must finish the same rebalance. When offset administration costs $1.80, sharing a report and executing separately costs $2.50 in expectation. Offsetting and skipping research costs $3.00. These are modeled costs. The benchmark has a different objective from the hold-or-trade replay.
+Here is a separate currency ticket. A supplier is due one thousand EURC. We compare the USDC inputs required on the same network and block, then simulate the debit and credit. Network costs are excluded. No wallet is connected.
 
-WHAT THE THREE PARTNERS PROVE
-Hedera is the investment decision example. A funded test treasury and a SaucerSwap quote give the agent a real market observation. Qwen selected hold. Its hold sent no transaction. Show the separate, owner-authorized rule-based planner run that settled 0.01 test HBAR for 0.023821 test USDC, with an actual fee of 0.25184775 test HBAR.
-Uniswap supplies execution intelligence for a separate Base Sepolia WETH intent. Compare the same input, output asset and block across available fee tiers after estimated L2 gas. This does not measure all-in execution cost or demonstrate a fill. It does not route the Hedera order.
-ParticleCS supplies the public authority test. The same signed USDC allowlist instruction reached a governed account twice. A researcher was denied, and the designated broadcaster applied it. The historical receipts and before/after allowlist show what authority changed. This test changed a permission. It did not transfer USDC.
+Would the coordination actually pay? We replayed thirty November opening prices from Coinbase. At a thousand EURC per day the assumed coordination cost outweighs the modeled fee reduction. At ten thousand, the conclusion flips. Prices were observed. The orders and fees were simulated.
 
-EDITORIAL DECISION
-Lead with the research decision changing. Give the costly-coordination counterexample one sentence. Spend the technical segment on what the Hedera agent observed and chose. Use Uniswap and ParticleCS as short, distinct checks of route quality and authority. Close on the lead’s ability to trace a decision from an intent to an outcome. Keep sponsor names out of the opening.
+Hedera anchors our reserve evidence. The Circle-listed test token has its own balance. The historical swap used a different test token. The original AI held. In a separate authorized run, a deterministic planner spent 0.01 test HBAR and received 0.023821 test USDC. The network fee exceeded the swap input.
 
-CUT OR REWRITE BEFORE RECORDING IF THE AUDIENCE HEARS
-• “Angbao saved 120 HBAR.” HBAR measures proposed trading volume here, not savings.
-• “The agent executed the trade.” The observed Hedera decision was hold.
-• “All three partners settled one trade.” They demonstrate separate parts of the product on different networks.
-• “The joint strategy wins.” The comparison includes a case where it loses.
-• “The researcher was denied because the trade was bad.” The public denial tested authority for a policy update.
+ParticleCS shows authority in action. Identical owner-signed instructions failed for a researcher and succeeded for the broadcaster. Both receipts are public. Uniswap shows route quality by comparing the same order across pools.
 
-PASS CRITERIA FOR THE PITCH
-After watching, a reviewer should be able to name the customer, explain the $1.00 to $0.50 change, give one economic and one governance reason to decline coordination, identify which transaction actually completed, and distinguish hypothetical value from realized financial outcomes. A reviewer who can only name the three sponsors has missed the product.
+Angbao makes a research request compete against the next best use of the treasury’s money.
 
-LIVE APP
-https://angbao-agentic-market-eth-global.vercel.app
-PUBLIC GOVERNANCE RECORD
-https://github.com/ryanteoyx/Angbao-Agentic-Market-Eth-Global/blob/main/integrations/evm/evidence/base-sepolia-governance.json
+Review test
+Can a reviewer identify the displaced request, explain the unchanged report price, give a case where coordination loses, and attribute each public receipt to the correct actor?

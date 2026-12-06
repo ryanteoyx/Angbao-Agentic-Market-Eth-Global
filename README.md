@@ -18,7 +18,7 @@ npm ci --prefix integrations/evm && npm test --prefix integrations/evm
 npx playwright install chromium --only-shell
 npx playwright test
 ```
-Open the local URL Vite prints. Compare Independent and Coordinated, inspect the research estimate, edit strategy size or the mandate, save a replay, then reopen it in Run history. Browser-local storage is confined to the current origin and browser. Decisions are not synchronized between teammates. Partner connections reads real public test networks through three server functions. There is no hosted signing endpoint.
+Open the local URL Vite prints. Compare Independent and Coordinated, inspect the research estimate, edit strategy size or the mandate, save a replay, then reopen it in Run history. Browser-local storage is confined to the current origin and browser. Decisions are not synchronized between teammates. Partner connections reads real public test networks through read-only server functions. There is no hosted signing endpoint.
 
 ## How decisions work
 The default two-desk simulation compares a 120,000 USDC sale against a 60,000 USDC purchase. With a shared $0.60 budget, the opposing intent changes which research gets funded. Try the shared-report scenario, compare USDC/EURC currency quotes, simulate an invoice swap, or replay the November market observations. See the [research allocation, currency routing and historical replay methods](docs/treasury-workflow.md). Historical HBAR records retain their original units and provenance.
@@ -30,7 +30,7 @@ The default two-desk simulation compares a 120,000 USDC sale against a 60,000 US
 - [Contributor feedback](FEEDBACK.md), [EVM runbook](integrations/evm/README.md), [AI attribution](AI_USAGE.md) and [submission checklist](docs/submission.md).
 
 ## Architecture and deployment
-React and Vite render a static workspace with locally hosted Geist fonts. The Node functions under api/ read allowlisted testnet protocols. All signatures are restricted to local operator tools. Vercel should use the Vite preset, root directory, npm run build and dist. Do not add signer keys to Vercel. Supabase is unnecessary for the browser-local demonstration. Shared authentication, hosted secret custody and multi-user persistence are out of scope.
+React and Vite render a static workspace with locally hosted Geist fonts. The Node functions under api/ read supported public networks, including Base mainnet for indicative currency quotes. All signatures are restricted to local operator tools. Vercel should use the Vite preset, root directory, npm run build and dist. Do not add signer keys to Vercel. Supabase is unnecessary for the browser-local demonstration. Shared authentication, hosted secret custody and multi-user persistence are out of scope.
 
 ## License
 
