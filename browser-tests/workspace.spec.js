@@ -56,3 +56,10 @@ test('snapshot names the distinct economics of the losing and winning requests',
  await expect(page.getByText(/Expected net value of that report/)).toContainText('-$0.20');
  await expect(page.getByText(/Expected net value of the funded allocation/)).toContainText('$0.23');
 });
+test('matching or reversing the sale explains the actual residual',async({page})=>{
+ await page.goto('/');
+ for(const [size,expected] of [['120000','The two requests match exactly.'],['180000','The residual external order is a purchase.']]){
+  await page.getByRole('button',{name:'Edit inputs'}).click();await page.getByLabel('Strategy B · buy USDC').fill(size);
+  await page.getByRole('button',{name:'Save decision',exact:true}).click();await expect(page.locator('.award-main')).toContainText(expected);
+ }
+});

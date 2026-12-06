@@ -40,3 +40,5 @@ React and Vite render a static workspace with locally hosted Geist fonts. The No
 The team-owned source code is available under the [ISC License](LICENSE). Third-party components retain their respective licenses, including the [Geist fonts](public/fonts/LICENSE.txt).
 
 [Pre-recording product acceptance checklist](docs/product-readiness.md)
+
+[Planning files and implementation history](specs/provenance.md)
