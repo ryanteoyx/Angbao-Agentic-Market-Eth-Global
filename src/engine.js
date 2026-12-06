@@ -1,0 +1,19 @@
+export const defaultMandate={budget:3,limit:150,slippage:50,shared:true};
+export const initial={id:'AB-001',title:'Treasury rebalance',sell:120,buy:60,price:.6,delay:.1,signal:'Favorable',coordinated:true,mandate:defaultMandate};
+const round=n=>Math.round(n*1e6)/1e6;
+export function assess(d){
+ for(const n of [d.sell,d.buy,d.price,d.delay,d.mandate.budget,d.mandate.limit,d.mandate.slippage])if(!Number.isFinite(n)||n<0)throw Error('Use finite, nonnegative inputs.');
+ if(!d.sell)throw Error('Strategy A needs a positive sale amount.');
+ const compatible=d.coordinated&&d.mandate.shared;
+ const net=compatible?d.sell-d.buy:d.sell, amount=Math.abs(net), gross=d.sell+d.buy;
+ const value=round(amount/120), cost=round(d.price+d.delay),delta=round(value-cost);
+ const fund=delta>0&&d.price<=d.mandate.budget;
+ let action='Hold',reason='Existing evidence does not justify trading.';
+ if(!compatible)reason='Separate review required for the two original instructions.';
+ else if(!amount)reason='Offsetting intentions leave no external exposure.';
+ else if(amount>d.mandate.limit)reason='Residual exceeds the treasury size limit.';
+ else if(fund&&d.signal==='Favorable'){action=net>0?'Sell':'Buy';reason='The observed signal supports a bounded rebalance.'}
+ else if(fund)reason='Adverse evidence favors waiting.';
+ return {compatible,net,amount,gross,external:compatible?amount:gross,value,cost,delta,fund,action,reason,compared:compatible?Math.min(d.buy,d.sell):0};
+}
+export function review(d){const r=assess(d);return {key:crypto.randomUUID(),at:new Date().toISOString(),decision:structuredClone(d),result:r,mode:'Scenario replay'};}
