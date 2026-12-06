@@ -66,3 +66,5 @@ The tests exercise the quote ABI and network identity, stale blocks, unexpected 
 
 ### Funded account observation
 The test treasury received 10 test HBAR. The owner associated test USDC. The [setup evidence](evidence/account-setup.json) distinguishes this real administrative transaction from a DeFi action. In its [first funded decision](evidence/funded-hold.json), the model chose hold. No token balance or transaction receipt should be attributed to an unexecuted proposal.
+
+For an inventory mandate, set ANGBAO_RESERVE_ACCOUNT and ANGBAO_RESERVE_TARGET_USDC (a positive fractional quantity of the test token). Angbao reads the associated token balance, calculates the protected resulting reserve for hold, half and full, and includes the shortfall and surplus for each alternative in the model context. Before signing, it rechecks account identity, unchanged token balance and outstanding need. [Funded inventory result](evidence/inventory-target-hold.json) records the model's hold against the supplied alternatives. A feasible swap is not evidence that the model selected it.

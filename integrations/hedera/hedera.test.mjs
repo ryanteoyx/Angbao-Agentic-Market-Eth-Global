@@ -39,3 +39,4 @@ test('offline-signed transaction locks chain, input size, router, recipient, flo
   assert.equal(decoded.from,ephemeral.address);assert.equal(decoded.to.toLowerCase(),address('0.0.19264'));assert.equal(decoded.chainId,296n);assert.equal(decoded.value,10n**16n);
   assert.equal(args[0],23880n);assert.deepEqual(Array.from(args[1],s=>s.toLowerCase()),[address('0.0.15058'),address('0.0.5449')]);assert.equal(args[2],ephemeral.address);assert.equal(Number(args[3]),Date.parse(q.expiresAt)/1000);
 });
+test('inventory alternatives report the shortage and excess in the same token units',async()=>{const {alternatives}=await import('./reserve.mjs');const rows=alternatives({targetRaw:'15000',balanceRaw:'0'},{half:{amountHbar:'0.005',minUsdcRaw:'11500'},full:{amountHbar:'0.01',minUsdcRaw:'23000'}});assert.equal(rows[0].remainingShortfall,'0.015000');assert.equal(rows[1].remainingShortfall,'0.003500');assert.equal(rows[2].projectedSurplus,'0.008000')});

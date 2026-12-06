@@ -1,5 +1,6 @@
 import {mkdir,readFile,writeFile,open} from 'node:fs/promises';
 import path from 'node:path';
+import{currentReserve,alternatives}from'./reserve.mjs';
 import {getHederaQuote,parseHbar,units,address,CHAIN_ID,RPC,ROUTER_ID,WRAPPED_ID,USDC_ID,MIRROR} from './read.mjs';
 import {checkPolicy,nextQuoteOK,recommend} from './policy.mjs';
 const [command='quote', amount='0.01', ...rest]=process.argv.slice(2);
@@ -21,8 +22,10 @@ async function main(){
   if(!Number.isInteger(impact)||impact<0||impact>100)throw Error('Cost ceiling must be an integer from 0 to 100 bps');
   const objective=process.env.ANGBAO_OBJECTIVE || 'Reduce the residual HBAR inventory to test USDC within the authorized size and cost ceiling; evaluate whether half-size or hold is preferable.';
   const [full, half]=await Promise.all([getHederaQuote(amount),getHederaQuote(units(size/2n,8))]);
-  const ai=await recommend({objective,quotes:{full,half,costCeilingBps:impact}});
-  const evidence={version:1,network:'Hedera testnet',createdAt:now(),objective,authorizedHbar:amount,impactLimitBps:impact,ai,quotes:{full,half}};
+  const reserve=process.env.ANGBAO_RESERVE_TARGET_USDC ? await currentReserve(process.env.ANGBAO_RESERVE_ACCOUNT||'',process.env.ANGBAO_RESERVE_TARGET_USDC):null;
+  const inventory=reserve?{...reserve,targetTestUsdc:units(reserve.targetRaw,6),currentTestUsdc:units(reserve.balanceRaw,6),choices:alternatives(reserve,{full,half})}:null;
+  const ai=await recommend({objective,quotes:{full,half,costCeilingBps:impact,inventory}});
+  const evidence={version:1,network:'Hedera testnet',createdAt:now(),objective,...(inventory?{inventory}:{}),authorizedHbar:amount,impactLimitBps:impact,ai,quotes:{full,half}};
   if(ai.action==='hold'){emit({...evidence,status:'held',reason:ai.reason});return;}
   const q=ai.action==='full'?full:half, mandate={size:ai.action,maxHbar:amount,impactLimitBps:impact};
   checkPolicy(q,mandate);
@@ -39,6 +42,7 @@ async function main(){
     const accountRes=await fetch(MIRROR+'/accounts/'+owner,{signal:AbortSignal.timeout(9000)});
     if(!accountRes.ok)throw Error('Dedicated ECDSA account missing from testnet');
     const account=await accountRes.json();
+    if(reserve && (account.account!==reserve.account || (await currentReserve(reserve.account,process.env.ANGBAO_RESERVE_TARGET_USDC)).balanceRaw!==reserve.balanceRaw || BigInt(reserve.balanceRaw)>=BigInt(reserve.targetRaw)))throw Error('Reserve account, balance or outstanding need changed. Obtain a fresh decision.');
     const tokenRes=await fetch(MIRROR+'/accounts/'+account.account+'/tokens?token.id='+USDC_ID,{signal:AbortSignal.timeout(9000)});
     if(!tokenRes.ok||!(await tokenRes.json()).tokens?.some(t=>t.token_id===USDC_ID))throw Error('Associate the test USDC 0.0.5449 token with the operator account first');
     const fresh=await getHederaQuote(q.amountHbar);checkPolicy(fresh,mandate);nextQuoteOK(q,fresh);
