@@ -23,3 +23,7 @@ test('saved notice stays scoped to the funding task',async({page})=>{
  await page.getByRole('button',{name:'Currency swaps'}).click();
  await expect(page.getByText('Decision snapshot saved. No transaction submitted.')).toHaveCount(0);
 });
+test('planner receipt links to the independently readable testnet result',async({page})=>{
+ await page.goto('/');await page.getByRole('button',{name:'Partner connections'}).click();
+ await expect(page.getByRole('link',{name:'View planner swap receipt'})).toHaveAttribute('href','https://testnet.mirrornode.hedera.com/api/v1/contracts/results/0xaac80942daa290738d1322f530dfaaaec824d4ff6d3a0764e7bd63eccc2be0f3');
+});
