@@ -1,9 +1,32 @@
-# angbao.
-Ideas are cheap. Conviction isn't.
+# Angbao
 
-Angbao helps a portfolio lead decide which research deserves funding and which financial intentions can be executed under a common mandate. The decision room asks which agent gets the next research dollar. Its default simulation funds euro obligations from a USDC treasury.
+**Which agent gets the next research dollar?** Angbao is a treasury workspace for a small team funding euro obligations from USDC. One desk wants to sell 120,000 USDC. Another wants to buy 60,000. Before either desk pays for a liquidity report, the treasury lead can see what the two desks actually need from the market.
 
-[Open the live treasury workspace](https://angbao-agentic-market-eth-global.vercel.app). In the decision room, switch between Independent and Coordinated to see which research request wins. Open Partner connections → Hedera to inspect the AI-selected swap and verify its receipt without a wallet.
+[Open the decision room](https://angbao-agentic-market-eth-global.vercel.app) and compare **Independent → Coordinated**. The shared mandate lets the desks offset their orders. With half the sale left, the same liquidity report falls from $1.00 to $0.50 in modeled decision value. It costs $0.70 including delay. The settlement agent now gets funded because learning whether the payment window is open can still change which batch to use. Its expected benefit after costs is $0.23.
+
+That reversal is the product. Seeing another desk’s intent changes what the team should spend money learning. The team can inspect the assumptions, try a hypothetical finding and save the reasoning. All research prices and payoffs here are illustrative.
+
+## Follow the decision
+
+| In the app | What to inspect |
+|---|---|
+| Decision room | Compare both modes. Only the purchase price draws on the $0.60 cash budget. Delay still counts against the value of a request. |
+| Payment window → Run history | Select a hypothetical open or delayed window and save a snapshot. Batch selection and the decision to hold FX are separate. Nothing pays the invoice. |
+| Partner connections → Hedera | Inspect the model’s three choices, its half-size decision, the executor’s actual testnet swap and its public receipt. |
+| Partner connections → ParticleCS | Compare two actors submitting identical signed instructions. The account enforces different permissions. |
+| Currency swaps → Partner connections → Uniswap | Compare indicative USDC costs for an exact EURC invoice, then inspect the separate testnet pool comparison. Neither screen signs a swap. |
+
+**Technical reading:** [Value of information, actor coordination and budget optimization](docs/decision-model.md) · [Currency routing and replay methods](docs/treasury-workflow.md) · [Setup and evidence below](#partner-evidence).
+
+## Track alignment
+
+| Target in priority order | How a judge can verify the fit | Scope and remaining requirements |
+|---|---|---|
+| Hedera · Smartest DeFi Agent | The [local model decision](integrations/hedera/evidence/ai-reserve-decision.json) uses reserve balance, executable sizes and bounded quotes. The model selected half. The executor submitted that size on SaucerSwap. The [Hedera mirror](https://testnet.mirrornode.hedera.com/api/v1/contracts/results/0xc8daded12408c28b71f9a234af380f539728d565b7428c996fbe958d9a6c211a) independently confirms execution. | A recorded testnet action. The separate earlier AI hold and planner swap do not support the AI-execution claim. Include the decision and receipt in the human-narrated video. |
+| ParticleCS · Best Governed Agentic App with Bloxchain Protocol | An owner signed a token allowlist change. The researcher’s [submission reverted](https://sepolia.basescan.org/tx/0xe621e6be0a38b8966ea8faa193e691673b8355727678eaeae20f319cb115a9b2). The authorized broadcaster’s [submission succeeded](https://sepolia.basescan.org/tx/0x89a5b97ac27a4ba9acddb12eba7214c3f408624f9db176184dd5aa00a7ebcad5). The verifier checks the inner result and allowlist. | A governed Base Sepolia account. It does not control the Hedera signer. Link [feedback](FEEDBACK.md) in the builder form and confirm completion separately. |
+| Uniswap Foundation · Build with Uniswap | The invoice ticket [reads v3 exact-output quotes](api/currency-quotes.mjs) on Base mainnet and compares eligible direct pools with Velora when available. A [separate QuoterV2 comparison](api/uniswap-quote.mjs) ranks WETH → test USDC fee tiers on Base Sepolia after estimated L2 gas. | Direct protocol integration for price discovery. The invoice simulator excludes fees such as gas. No Uniswap fill is claimed. Include the code links and [developer feedback](FEEDBACK.md) in the submission and complete the developer form. |
+
+See [official ETHGlobal prize criteria](https://ethglobal.com/events/agenticmarkets/prizes). Organizer review determines eligibility. The three integrations demonstrate different decisions on different networks.
 
 ## Event provenance
 This new implementation begins in this repository. The team supplied a December 6 planning discussion and six Markdown planning notes before implementation. No prior Angbao application code, brand assets or customer data were imported. Event eligibility is subject to organizer review. The swap described below settled on Hedera testnet. No mainnet settlement or realized investment return is claimed. Organizers determine eligibility.
