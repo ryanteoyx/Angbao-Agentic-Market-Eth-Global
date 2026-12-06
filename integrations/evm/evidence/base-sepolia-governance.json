@@ -1,0 +1,21 @@
+{
+  "mode": "testnet-proof",
+  "network": "Base Sepolia",
+  "chainId": 84532,
+  "factory": "0xd0B7fb73518a6F02A06213c909EcB9F410C48Da8",
+  "implementation": "0xcD82b509a099B69e612eBC8c20bBe9f900b17402",
+  "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "account": "0x2b61b0a71F7E7cC8e82aC82019FFaeA698a549c0",
+  "owner": "0x80d44177C1fe85df246B055C6016149C61210C11",
+  "broadcaster": "0x23cFdfF1c965B495F91A1686c5601563DA0FA9cA",
+  "researcher": "0x0f6cce1199c72573de1F918dFb22B2E82e12CAe4",
+  "recovery": "0x4c6F3Ad957d2B16E0004377D04A91f4bcCA759c9",
+  "operation": "Add Base Sepolia test USDC to the ERC20-transfer token allowlist",
+  "mint": "0x459b5acf7d164ccc795c91c8b83de2d43c209ae8d7be39ec9a194b4c03d7c2e8",
+  "allowed": "0x89a5b97ac27a4ba9acddb12eba7214c3f408624f9db176184dd5aa00a7ebcad5",
+  "denied": "0xe621e6be0a38b8966ea8faa193e691673b8355727678eaeae20f319cb115a9b2",
+  "denial": "NoPermission(researcher)",
+  "innerStatus": "COMPLETED",
+  "allowlistConfirmed": true,
+  "evidence": "public testnet transactions"
+}

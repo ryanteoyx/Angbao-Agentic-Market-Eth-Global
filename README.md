@@ -26,7 +26,7 @@ The illustrative two-state model assigns a 50% chance to each depth state. At 12
 ## Partner evidence
 - [Hedera adapter and operator](integrations/hedera/README.md). [Agent decision record](integrations/hedera/evidence/local-ai-decision.json). A local Qwen model evaluated two observed testnet quotes and chose hold. A public agent-executed DeFi receipt is still required for the prize.
 - [Uniswap route comparison](https://github.com/ryanteoyx/Angbao-Agentic-Market-Eth-Global/blob/9c266c3/api/uniswap-quote.mjs#L23-L46). Compare same-asset, same-block quotes after estimated L2 gas. [Recorded public quote](integrations/evm/evidence/uniswap-quote.json). No trade or fill is implied.
-- [ParticleCS governed-account runner](integrations/evm/governance.mjs) and [independent public receipt verification](api/bloxchain-status.mjs). [Local fork rehearsal](integrations/evm/evidence/local-fork-rehearsal.json). A public deployed account, allowed and denied receipts and demonstration remain necessary.
+- [ParticleCS governed-account runner](integrations/evm/governance.mjs) and [independent public receipt verification](api/bloxchain-status.mjs). [Local fork rehearsal](integrations/evm/evidence/local-fork-rehearsal.json). The [public Base Sepolia record](integrations/evm/evidence/base-sepolia-governance.json) includes the account mint and both policy receipts. Open Partner connections → ParticleCS to inspect them and run independent RPC verification.
 - [Contributor feedback](FEEDBACK.md), [EVM runbook](integrations/evm/README.md), [AI attribution](AI_USAGE.md) and [submission checklist](docs/submission.md).
 
 ## Architecture and deployment

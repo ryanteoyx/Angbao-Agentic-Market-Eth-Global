@@ -9,7 +9,7 @@
 3. 0:55–1:20. Open Treasury mandate, disallow coordination and show the separate-review decision. Restore it and save a replay. Open its run history.
 4. 1:20–1:55. Open Hedera partner connections. Show a fresh testnet quote. Show the recorded AI decision and outcome. Claim execution only after the actual decision record has a confirmed DeFi receipt. Never narrate the recorded hold as a swap.
 5. 1:55–2:20. Open Uniswap. Show how same-block routes rank after estimated L2 gas and where the quote expires. These are simulated public-chain contract calls.
-6. 2:20–2:45. Show ParticleCS authority. Describe the fork rehearsal as a rehearsal. For a prize claim use the actual public governed account and both verified public transactions. Finish on what the team spent or chose not to spend.
+6. 2:20–2:45. Show ParticleCS authority. Open Partner connections → ParticleCS → Inspect deployment. Show the rejected researcher receipt and the completed broadcaster receipt. Both used identical owner-signed calldata. The USDC allowlist changed only after the authorized call. Finish on what the team spent or chose not to spend.
 
 ## Before submitting
 - Confirm team formation, provenance, track eligibility and human contributions in the ETHGlobal dashboard.
