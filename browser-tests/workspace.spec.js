@@ -63,3 +63,9 @@ test('matching or reversing the sale explains the actual residual',async({page})
   await page.getByRole('button',{name:'Save decision',exact:true}).click();await expect(page.locator('.award-main')).toContainText(expected);
  }
 });
+test('a hypothetical window and the FX decision are visible together before saving',async({page})=>{
+ await page.goto('/');await expect(page.getByText(/No external settlement check was run/)).toBeVisible();
+ await page.getByLabel('Simulated evidence').selectOption('Open');
+ await expect(page.locator('.batch-review')).toContainText('Use the current batch in this simulation.');
+ await expect(page.locator('.batch-review')).toContainText('FX decision: Hold. No payment is scheduled.');
+});
