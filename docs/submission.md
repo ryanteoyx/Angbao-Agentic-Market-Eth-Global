@@ -8,7 +8,7 @@
 2. Follow the competing requests through the shared $0.60 budget. Show how the same depth report falls from $1.00 to $0.50 of expected value. The settlement agent gets the next dollar. Test the cheaper shared report and save a replay.
 3. Compare the USDC required to receive 1,000 EURC. Simulate one invoice conversion. Explain that costs exclude gas and no wallet signs.
 4. Open the market replay. Show how the conclusion flips with invoice size under the same modeled costs.
-5. Inspect Hedera first. The AI held. The separate planner executed the recorded testnet swap. Distinguish the legacy pool token from Circle-listed test USDC.
+5. Inspect the confirmed half-size AI reserve decision and its independent mirror result. Preserve separate attribution for the older hold and planner swap.
 6. Show the denied and completed ParticleCS policy updates. Close on Uniswap fee-tier comparisons and the treasury decision those quotes could inform. Each partner record has its own network and scope.
 
 ## Before submitting
@@ -16,5 +16,5 @@
 - Record 2–4 minutes with the team’s own voice, 720p or higher. No AI narration, sped-up footage or filming the screen with a phone.
 - Verify public deployment and repo; link AI disclosure, FEEDBACK.md and relevant implementation permalinks.
 - Complete Uniswap developer feedback and the Bloxchain builder form for any claimed partner. Mark each complete only after a confirmation.
-- Do not claim Hedera Smartest DeFi Agent until the agent decides and executes a real Hedera DeFi action. Never claim rehearsal as a public ParticleCS governance proof. Omit unsupported prize selections if necessary.
+- The Hedera AI-selected action now has a verified testnet receipt. The final human-narrated video still needs to show the decision and its execution. The organizers determine eligibility.
 - Select at most three partners and review the final form before sending it. Deadline 7 December 2026, 01:00 Singapore time.
