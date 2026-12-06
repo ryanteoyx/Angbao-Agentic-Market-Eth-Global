@@ -1,5 +1,6 @@
 import {mkdir,readFile,writeFile,open} from 'node:fs/promises';
 import path from 'node:path';
+import {estimateFee} from './fee.mjs';
 import {reserveAgent} from './reserve-agent.mjs';
 import {planReserve,reserveObjective} from './planner.mjs';
 import{currentReserve,alternatives}from'./reserve.mjs';
@@ -28,6 +29,10 @@ async function main(){
   const [full, half]=await Promise.all([getHederaQuote(amount),getHederaQuote(units(size/2n,8))]);
   const reserve=process.env.ANGBAO_RESERVE_TARGET_USDC ? await currentReserve(process.env.ANGBAO_RESERVE_ACCOUNT||'',process.env.ANGBAO_RESERVE_TARGET_USDC):null;
   const inventory=reserve?{...reserve,targetTestUsdc:units(reserve.targetRaw,6),currentTestUsdc:units(reserve.balanceRaw,6),choices:alternatives(reserve,{full,half})}:null;
+  if(reserveAI){
+    if(amount!=='0.01'||reserve?.targetRaw!=='35000'||reserve.account!=='0.0.11759455'||impact!==50)throw Error('AI reserve run outside the bounded test mandate.');
+    await Promise.all(inventory.choices.map(async row=>{row.estimatedFeeHbar=row.action==='hold'?'0':(await estimateFee(row.action==='full'?full:half)).feeHbar;}));
+  }
   const decision=planner?planReserve(reserve,{full,half},amount,impact):reserveAI?await reserveAgent(inventory,impact):await recommend({objective,quotes:{full,half,costCeilingBps:impact,inventory}});
   const evidence={version:1,network:'Hedera testnet',createdAt:now(),objective,...(inventory?{inventory}:{}),authorizedHbar:amount,impactLimitBps:impact,...(planner?{planner:decision}:{ai:decision}),quotes:{full,half}};
   if(reserveAI && decision.action!=='hold' && decision.action!==planReserve(reserve,{full,half},amount,impact).action){emit({...evidence,status:'vetoed',reason:'AI-selected size failed the owner mandate. No substitution or transaction.'});return;}
@@ -51,6 +56,7 @@ async function main(){
     const tokenRes=await fetch(MIRROR+'/accounts/'+account.account+'/tokens?token.id='+USDC_ID,{signal:AbortSignal.timeout(9000)});
     if(!tokenRes.ok||!(await tokenRes.json()).tokens?.some(t=>t.token_id===USDC_ID))throw Error('Associate the test USDC 0.0.5449 token with the operator account first');
     const fresh=await getHederaQuote(q.amountHbar);checkPolicy(fresh,mandate);nextQuoteOK(q,fresh);
+    if(reserveAI && BigInt(reserve.balanceRaw)+BigInt(fresh.minUsdcRaw)<BigInt(reserve.targetRaw))throw Error('Fresh protected output no longer meets the target.');
     const tx=buildEnvelope(fresh,mandate,owner);
     // EVM RPC uses 18 decimals for native HBAR; router quotes use 8-decimal tinybars.
     const estimate=await provider.estimateGas({...tx,from:owner});tx.gasLimit=estimate*12n/10n;
