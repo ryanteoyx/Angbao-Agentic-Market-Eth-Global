@@ -33,9 +33,16 @@ async function main(){
     if(amount!=='0.01'||reserve?.targetRaw!=='35000'||reserve.account!=='0.0.11759455'||impact!==50)throw Error('AI reserve run outside the bounded test mandate.');
     await Promise.all(inventory.choices.map(async row=>{row.estimatedFeeHbar=row.action==='hold'?'0':(await estimateFee(row.action==='full'?full:half)).feeHbar;}));
   }
+  if(reserveAI && command==='execute'){
+    if(rest[0]!=='--confirm-testnet'||rest[1]!=='ai-reserve-035-001'||rest.length!==2)throw Error('Use the authorized AI decision ID.');
+    const dir=path.resolve(process.env.ANGBAO_RUN_DIR||'.angbao-runs');await mkdir(dir,{recursive:true,mode:0o700});
+    const ticket=await open(path.join(dir,rest[1]+'.attempt'),'wx',0o600);
+    try{await ticket.writeFile(JSON.stringify({account:reserve.account,target:reserve.targetRaw,at:now()}));await ticket.sync()}finally{await ticket.close()}
+  }
   const decision=planner?planReserve(reserve,{full,half},amount,impact):reserveAI?await reserveAgent(inventory,impact):await recommend({objective,quotes:{full,half,costCeilingBps:impact,inventory}});
   const evidence={version:1,network:'Hedera testnet',createdAt:now(),objective,...(inventory?{inventory}:{}),authorizedHbar:amount,impactLimitBps:impact,...(planner?{planner:decision}:{ai:decision}),quotes:{full,half}};
   if(reserveAI && decision.action!=='hold' && decision.action!==planReserve(reserve,{full,half},amount,impact).action){emit({...evidence,status:'vetoed',reason:'AI-selected size failed the owner mandate. No substitution or transaction.'});return;}
+  if(reserveAI&&decision.action!=='hold'&&Number(inventory.choices.find(x=>x.action===decision.action).estimatedFeeHbar)>4){emit({...evidence,status:'vetoed',reason:'Fee observation exceeds the cap. No substitution or transaction.'});return;}
   if(decision.action==='hold'){emit({...evidence,status:'held',reason:decision.reason});return;}
   const q=decision.action==='full'?full:half, mandate={size:decision.action,maxHbar:amount,impactLimitBps:impact};
   checkPolicy(q,mandate);
