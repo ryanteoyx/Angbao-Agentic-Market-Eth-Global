@@ -1,0 +1,37 @@
+{
+  "name": "angbao",
+  "version": "0.1.0",
+  "description": "Ideas are cheap. Conviction isn't.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ryanteoyx/Angbao-Agentic-Market-Eth-Global.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ryanteoyx/Angbao-Agentic-Market-Eth-Global/issues"
+  },
+  "homepage": "https://github.com/ryanteoyx/Angbao-Agentic-Market-Eth-Global#readme",
+  "type": "module",
+  "dependencies": {
+    "geist": "^1.9.2",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "vite": "^8.4.1"
+  }
+}
