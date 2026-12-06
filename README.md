@@ -31,3 +31,7 @@ The illustrative two-state model assigns a 50% chance to each depth state. At 12
 
 ## Architecture and deployment
 React and Vite render a static workspace with locally hosted Geist fonts. The Node functions under api/ read allowlisted testnet protocols. All signatures are restricted to local operator tools. Vercel should use the Vite preset, root directory, npm run build and dist. Do not add signer keys to Vercel. Supabase is unnecessary for the browser-local demonstration. Shared authentication, hosted secret custody and multi-user persistence are out of scope.
+
+## License
+
+The team-owned source code is available under the [ISC License](LICENSE). Third-party components retain their respective licenses, including the [Geist fonts](public/fonts/LICENSE.txt).
