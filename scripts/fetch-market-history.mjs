@@ -1,0 +1,5 @@
+// Reproduce the November fixture. Use one complete UTC month and drop the inclusive Dec 1 candle.
+import {writeFile} from 'node:fs/promises';
+const start='2026-11-01T00:00:00Z',end='2026-12-01T00:00:00Z',series={};
+for(const pair of ['EURC-USDC','HBAR-USD']){const url='https://api.exchange.coinbase.com/products/'+pair+'/candles?granularity=86400&start='+start+'&end='+end;const r=await fetch(url);if(!r.ok)throw Error(pair+' '+r.status);const raw=await r.json(),bars=raw.filter(x=>x[0]*1000>=Date.parse(start)&&x[0]*1000<Date.parse(end)).sort((a,b)=>a[0]-b[0]);if(bars.length!==30||bars.some((x,i)=>x[0]*1000!==Date.parse(start)+i*86400000||!Number.isFinite(x[3])||x[3]<=0||x[5]<=0))throw Error('Missing, invalid or duplicate candle');series[pair]={url,missingUTC:[],opens:bars.map(x=>[new Date(x[0]*1000).toISOString().slice(0,10),x[3]])}}
+await writeFile(new URL('../data/november-opens.json',import.meta.url),JSON.stringify({start,end,intervalSeconds:86400,source:'Coinbase Exchange',fields:['UTC date','open'],series},null,2)+'\n');
