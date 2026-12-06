@@ -6,6 +6,8 @@
 
 That reversal is the product. Seeing another desk’s intent changes what the team should spend money learning. The team can inspect the assumptions, try a hypothetical finding and save the reasoning. All research prices and payoffs here are illustrative.
 
+[Watch the team’s 3:40 narrated product walkthrough](https://angbao-agentic-market-eth-global.vercel.app/watch.html). It covers the modeled research budget, the separate model-selected Hedera swap, ParticleCS authority and Uniswap quotes.
+
 ## Follow the decision
 
 | In the app | What to inspect |
