@@ -17,3 +17,9 @@ test('treasury lead can inspect and preserve a funded window signal',async({page
  await page.getByRole('button',{name:'Run history'}).click();await page.locator('summary').first().click();
  await expect(page.getByText(/Shared budget used/)).toContainText('Use the current batch');
 });
+test('saved notice stays scoped to the funding task',async({page})=>{
+ await page.goto('/');await page.getByRole('button',{name:'Save decision snapshot'}).click();
+ await expect(page.getByRole('status')).toContainText('snapshot saved');
+ await page.getByRole('button',{name:'Currency swaps'}).click();
+ await expect(page.getByText('Decision snapshot saved. No transaction submitted.')).toHaveCount(0);
+});
